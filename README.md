@@ -36,7 +36,7 @@ volumes from scans as one book, so you can read it comfortably on a phone or e-r
 | File | Description |
 |---|---|
 | [**EPUB**](https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Kobo, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: the notes pop up, and every page number in the index is a link. |
-| [**PDF**](https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.pdf) | For a computer, or for printing: 812 pages at 6 × 9 inches, with every link working. |
+| [**PDF**](https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.pdf) | For a computer, or for printing: 814 pages at 6 × 9 inches, with every link working. |
 
 ### The original book
 
