@@ -185,6 +185,7 @@ MARKS = {
 FIXES = [
     ("p. 181b.\u2028| See Burnet, Gk. Phil.\u2028Pt. i.", "p. 181b. See Burnet, Gk. Phil. Pt. i."),   # one paragraph
     ("A Reading of\u2028Earth.", "A Reading of Earth."),
+    ("\u2028| The stanza I think of more particularly is:", "\u2028The stanza I think of more particularly is:"),   # prose
     ("the SouthEastern Union", "the South-Eastern Union"),
     ("vol. iii. p. 424) •", "vol. iii. p. 424)."),
     ("the working ‘of two laws", "the working of two laws"),
