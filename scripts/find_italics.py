@@ -184,8 +184,8 @@ def journals(text):
     return "\n".join(out)
 
 
-# pages whose text the layout moved: the note on the Preface's last page stands before the Translator's Note
-MOVED = {12: 15}
+# pages whose text the layout moved (none here)
+MOVED = {}
 
 
 def main():
@@ -291,8 +291,8 @@ def main():
     # an italic phrase that opens a quotation closes after its closing quote: *The Analysis of ‘Tremendum’*
     text = re.sub(r"\*([^*\n]*‘[^’*\n]*)\*’", r"*\1’*", text)
     text = re.sub(r"\*(op\. cit|loc\. cit)\*\.", r"*\1.*", text)      # the stop of op. cit. is italic too
-    text = re.sub(r"\b(idea|feeling) x\b", r"\1 *x*", text)       # the letters of Chapter VII's law, italic as y is
-    text = re.sub(r"\b(hair, |the lock |origin of )([xs])\b", r"\1*\2*", text)   # Mrs. Piper's locks x, b, s (p. 140)
+    # a point-instant: its point italic, its instant upright (aA, a₁A)
+    text = re.sub(r"(?<![\w*])\*([a-z][₀-₉]?)([A-Z][₀-₉]?)\*(?![\w*])", r"*\1*\2", text)
     OUT.write_text(text, encoding="utf-8")
     LIST.write_text("# Italics found on the scan\n\nBy scripts/find_italics.py from the slant of each word. Mark a wrong "
                     "row `drop`, add a missed phrase as `keep`.\n\n| PDF | phrase | found | mark |\n|---|---|---|---|\n"
