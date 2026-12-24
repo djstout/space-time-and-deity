@@ -28,6 +28,8 @@ PUNCT_SYMBOL = r"[!?]"     # a figure read as ! or ?: only after a stop or a clo
 # where the mark stands)], one for each note on the page, in order. The readings often take a superior figure for a
 # closing quotation mark, or drop it.
 MARKS = {
+    1130: [("E. B. Holt.’ According", "E. B. Holt.⟨⟩ According"), ("provoking specific 2 neural", "provoking specific⟨⟩ neural")],
+    1265: [("properly qualities. ‘Strangely", "properly qualities.⟨⟩ Strangely")],
     40: [("distinct,’ you", "distinct,⟨⟩ you")],
     346: [("within it. ‘", "within it.⟨⟩")],
     1121: [("Bosanquet, ‘that", "Bosanquet,⟨⟩ that")],
@@ -258,6 +260,8 @@ FIXES = [
     ("“Horw os Kexpwopdrirra: (De az. iii. 2).", "Ἔστιν ὡς κεχρωμάτισται (De an. iii. 2)."),
     ("| « You dedicate", "| “You dedicate"),
     ("pp » 504-5", "pp. 504-5"),
+    ("nature of which 1 need not", "nature of which I need not"),
+    ("boils at 212 ° F.", "boils at 212° F."),
 ]
 
 
