@@ -40,7 +40,7 @@ MARKS = {
     36: [('ere the object is physical.', 'ere the object is physical.⟨⟩')],
     42: [('ts, located in my body.', 'ts, located in my body.⟨⟩')],
     63: [('matter to a later page.!', 'matter to a later page.⟨⟩')],
-    80: [('M. Langevin,', 'M. Langevin,⟨⟩')],
+    80: [('Mr. Langevin,', 'Mr. Langevin,⟨⟩')],
     98: [('upposed perfectly simple.', 'upposed perfectly simple.⟨⟩')],
     99: [('point-instants.', 'point-instants.⟨⟩')],
     114: [('attention.’ The', 'attention.⟨⟩ The')],

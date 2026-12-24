@@ -7,6 +7,13 @@ misprints (listed in proofreading/book-errors.md and in the note on the text).
 """
 
 PROOFREADING = [
+    # found by comparing with the 1927 printing, which reads these the same as the 1920 scan
+    (48, "pp. 323 Hh,", "pp. 323 ff."),
+    (67, "continuum atall.", "continuum at all."),
+    (232, "minutely. Iam content", "minutely. I am content"),
+    (248, "no categoria] reason", "no categorial reason"),
+    (335, "pp-320 ff.", "pp. 320 ff."),
+    (337, "7 + 5 andI + tI is 2.", "7 + 5 and 1 + 1 is 2."),
     # words the readings ran together, where the book sets them close
     (56, "Aperson might well becontent", "A person might well be content"),
     (65, "problemor difficulty", "problem or difficulty"),
@@ -77,4 +84,26 @@ PROOFREADING = [
     (1144, "article, • Über Gefühlsempfindungen ‘(Ztft.", "article, ‘Über Gefühlsempfindungen’ (Ztft."),
     (1408, "experience. ‘They appeal", "experience. They appeal"),
     (40, "two objects 1 experience", "two objects I experience"),
+]
+
+
+# The corrections of the 1927 impression of Volume I ("Except for the correction of a few errors of the press or verbal
+# slips, the present impression is unaltered"), found where the Vision and Archive readings of the 1927 scan
+# (in.ernet.dli.2015.207494) both differ from the 1920 text, and each read on both scans. They are applied after
+# PROOFREADING and listed in the note on the text. Two places where the 1927 printing has a new misprint are kept as
+# in 1920: "identify Space with matter" (p. 61, 1927 "identity") and "a motion is continuous" (p. 292, 1927 "notion").
+CORRECTIONS_1927 = [
+    (42, "experience this cerebral excitement\n", "experience this cerebral excitement as such\n"),
+    (42, "cerebral excitement as such I do not see", "cerebral excitement I do not see"),
+    (74, "the two-point instants", "the two point-instants"),
+    (80, "M. Langevin,", "Mr. Langevin,"),
+    (81, "less easily is readily seen to be a\nwhole of which", "less easily are readily seen to be\nwholes of which"),
+    (162, "combination from their intrinsic", "combination with their intrinsic"),
+    (198, "ride in it and without", "ride in it, without"),
+    (230, "a category not yet to be", "a category yet to be"),
+    (264, "a relation between the universal,", "a relation of the universal,"),
+    (291, "the configurations of a thing", "the configuration of a thing"),
+    (317, "identical with them, is", "identical with it, is"),
+    (342, "at all, but only the first", "at all, or only the first"),
+    (363, "in its different way.", "in his different way."),
 ]
