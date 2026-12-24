@@ -1,0 +1,47 @@
+Between-
+ness of
+Time and
+a third
+dimension
+of Space.
+54 SPACE-TIME BK, 1
+There must be something therefore in Time to distinguish
+the two-point instants aA and @A,. This is secured by
+the irreversibility of the time-order. A, is after B, or if
+before B at a different date from A.
+Note in passing and by way of introduction to what
+follows that nothing has been said as to whether A is or is
+not before A,. All we need is that A, if after B shall not
+also be before B, and irreversibility secures this. It is
+therefore not only necessary for distinguishing aA from
+aA,, but it is sufficient for the purpose.
+The third correspondence, that of the betweenness of
+Time to a still further independent dimension of Space, is
+more difficult to establish. Suppose, in the first place, that
+succession possesses betweenness or is a transitive relation.
+Then it may be seen that two dimensions of Space are
+insufficient. Let there be a movement in such Space
+from a to 4 and from 4 toc, so that the instant A of a is
+before B and B before C. Since Time is one-dimensional
+we may represent times, as was done before, on the line
+ab; and on this C also may be represented. Now the
+c (C)
+he
+fe
+351A) 5 Gel ee
+b
+li a oe Cy
+instant C of the point c is repeated in space, and not in
+the line dc, and since aé represents the time-line, we may
+represent the various repetitions of C in space by points
+on the line ab. But C is then represented ambiguously
+by any one of the three points ¢,, c,, or ¢,. For whichever
+of the points repeats the time C, the postulate of irrever-
+sible succession is satisfied. If C is at c,, A is before B,
+but B may still be before C, for Time may change its
+direction within the line ad, but still C will be after B.
+So, for example, there is irreversible succession in the
+swings of a pendulum, but as represented by the excursion
+the time changes its direction. There is irreversible order
+in each of the two times AB, BC; but there is no be-
+tweenness unless C falls at c,. There is thus no guarantee

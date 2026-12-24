@@ -1,0 +1,44 @@
+CH. VI RELATIONS IN SPACE AND TIME 169
+and Time. We are, it seems, at once transported into
+a logical world of entities and their relations which
+subsist, but do not belong in themselves to either
+physical or mental empirical existence. For it must be
+admitted, I think, that it would be impossible to take
+Space and Time as relations between, say, material bodies,
+and
+at the same time to postulate an absolute Space
+and Time in which the bodies exist. The physical
+bodies, besides standing in spatial and temporal relations
+to one another, must then stand in a new relation to the
+places they occupy. But this offers an insuperable
+difficulty. Space and Time cannot at once be entities in
+their own right and at the same time merely be relations
+between entities; and the relation supposed between the
+place which is an entity and the physical body at that
+place is either a mere verbal convenience or it stands for
+nothing. All we can do 1s to dehne the place by means
+of relations between physical entities ; and thıs it is which
+has been attempted by Messrs. Whitehead and Russell
+in a construction of extraordinary ingenuity, expounded
+in Mr. Russell's recent book on Our Knowledge of the
+External World. There the elements of the construction
+of a point are various perspectives of a thing, which is
+usually said to be at that point, arranged in a certain
+order, these perspectives being themselves physical objects.
+Not to enter minutely into details for which I am not
+competent, may illustrate the character of this mathe-
+matical method by reference to the number
+system,
+which shows how completely the method takes its start
+from assumed entities.
+Cardinal numbers are defined by
+the independent investigation of Messrs. Frege and
+Russell as the class of classes similar to a given class.
+The number 2 is the class of all groups of two
+things, which may be ordered in a one-to-one correspond-
+ence with each other. From this definition of number
+in neutral terms, for entity is any object of thought what-
+ever, we can proceed to define the whole system of real
+numbers; first the fractions and then the surds, finally
+arriving at a purely logical definition of the system of
+real numbers, involving entities, certain relations of order,

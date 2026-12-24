@@ -1,0 +1,43 @@
+CH. V MATHEMATICAL SPACE AND TIME 159
+points out,' is an idea of order. A point by its motion
+generates a straight line, a line a plane, a plane solid Space,
+and this exhausts all the points of Space.
+We may think
+then of Space as a class of points arranged in three orders
+or dimensions. But this notion, once drawn from
+empırıcal Space, may be extended or generalised; and
+we may think of a class of any number of dimensions
+which will have its geometry or be a new so-called 'Space.'
+We have taken a notion and generalised it, cutting it
+loose as it were from its attachments to the one empirical
+Space. Such generalisation is of the very life of mathe-
+matics, and its most important example is the process by
+which the notion of number has been extended. The
+study of numbers begins with the integral numbers,
+however they are conceived ; but the notion of number
+has been extended by successive steps, so that there have
+been included in the number-system fractions as well
+as integral rational numbers, negative as well as positive
+numbers, irrationals, imaginary numbers, complex numbers
+consisting of a rational combıned with an ırrational number,
+and now the ciass of infinite or transfinite numbers. All
+these symbols have been so defined as to preserve the
+general laws of ordinary numbers, and great advances in
+the understanding of numbers have been marked by
+successful definitions, like the famous definition of an
+irrational number by R. Dedekind. To a certain
+extent it may be sufficient to describe these numbers
+as conventional, but that they are not mere conventions
+is shown partly by their having been suggested in some
+cases by geometry (as incommensurable numbers, for
+example, by the relation of magnitude between the side
+and the diagonal of a square) ; partly by the possibility
+of interpreting them geometrically. Mr. Young quotes
+a saying of Prof. Klein, that it looks as though the
+algebraical symbols were more reasonable than the men
+who employed them."
+Now l assume that the notion of an n-dimensional
+geometry is fruitful and profitable as a topic of inquiry.
+And if so, it seems to me to be as unreasonable to deny
+1 Loc. cit. p. 170.
+2 P. 112.

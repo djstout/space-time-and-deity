@@ -1,0 +1,46 @@
+158
+SPACE-TIME
+BK. I
+conclusions from those of Euclidean geometry would
+not be capable of detection by our instruments.
+This also, I understand, applies to the non-Euclidean
+geometries of Lobatchewsky and others, the so-called
+hyperbolic and elliptic geometries. Now, in the case
+of these geometries, the question does not arise whether
+they take us into a world different from our experienced
+Space. They are merely different systems of explaining,
+not the ultimate nature of Space, but its behaviour in
+detail. They employ different postulates. At the same
+time they introduce us to another feature of geometry
+and of mathematics generally, its method of generalisation.
+Euclidean geometry is only one ınstance of geometry ot
+empirical Space. In it, a parallel may be drawn through
+any point outside a straight line to that line, and only
+one.
+In hyperbolic geometry there are two parallels ;
+in elliptic geometry none. Or we may put the matter
+differently by reference to what is called the space-constant,
+or to what is less accurately spoken of as the 'curvature'
+of the Space. This constant has a finite value, positive
+or negatıve, ın the other two geometries ; in Euclidean
+geometry it tends to infinity.
+In the less accurate
+language the curvature of Euclidean space is zero, in
+the other two cases it is positive or negative. Now it is
+the generalising tendency of mathematics which has led
+ultimately to the reduction of geometry to arithmetic,
+and it raises the question in what sense the world of
+mathematical entities so conceived is real, whether it is
+not a neutral world, and empirical geometry only an
+application of its laws to sensible material.
+Generalised
+The simplest though not the most important example
+'Space.'
+of such generalisation is found in geometries of more
+than three dimensions. Dimensionality, as Mr. Young
+1 "The geometrical system constructed upon these foundations
+(i.e. those of Lobatchewsky and Bolyai) is as consistent as that of
+Euclid. Not only so, but by a proper choice of a parameter entering
+into it, this system can be made to describe and agree with the
+external relations of things " (H. S. Carslaw, Elements of Non-Euclidean
+Plane Geometry and Trigonometry, London, 1916).

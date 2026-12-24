@@ -1,0 +1,44 @@
+CH. I
+PHYSICAL SPACE-TIME
+55
+of betweenness of Time if the repetition of C be confined
+to two-dimensional Space. But this is possible if C be
+repeated outside the plane abc. Moreover, since the
+third dimension is a new dimension and independent of
+the other two, the necessary condition is also sufficient.
+For if the relation of A, B, and C is transitive, we must
+represent the priority of B to the instant C in the new
+ındependent dımensıon by the same spatial convention as
+we represent priority on the line ab, that is, C occupies c,
+and not c2 Or C3*
+Conversely, if Space is three-dimensional Time is transi-
+tive, there is not merely irreversibility of direction in Time
+but uniformity of direction. Let the line XB represent the
+time-line, these being the instants of x and b. B is before
+C, which is the instant of the point c, and there is a point A
+c (C)
+A
+В А, С
+A
+b
+outside the plane of the paper whose time A is before B.
+But a is repeated in time at the instant A,, which may be
+represented on the time-line on either side of C from B.
+Whether a occurs at A or A, there is irreversibility of
+succession. But there is nothing so far as Space is con-
+cerned to distinguish A and A, since they occupy the
+samepoint a, although the point-instants aA and aA,
+are different point-instants.
+Hence if weonly know
+that a occurs at an instant A before B, we cannot tell where
+that instant is to be represented on the one-dimensional
+time-line, unless there is some property of Time which
+is different from irreversibility. On the other hand,
+betweenness secures the definite place of a upon the time-
+line, andis thusnotonly necessary but sufficient if there
+is to be a third and independent dimension of Space. As
+in the earlier case of the proof of determinate order as
+necessary with a second dimension, the reasoning depends
+on securing the unambiguous distinction of point-instants.
+For no point-instant can be repeated, while both the point
+and the instant may.

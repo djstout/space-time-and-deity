@@ -1,0 +1,47 @@
+CH. VII QUANTITY AND INTENSITY 307
+But a space is also a continuum and infinitely divisible.
+Now two spaces, say two lengths, may be traversed in
+the same time, for owing to the continuity of Space and
+of Time there is a one-to-one correspondence between
+the points of the two unequal lengths of space and
+between them and the time which is also a continuum.
+Thus intensity is a relation of Space to Time in virtue
+of the continuity or infinite divisibility of each, which
+secures that the time being the same it may be filled
+with any extension of space; and the space being the
+same it may be filled with any extension of time.
+Extensive quantity is an affair of addition; intensive
+quantity is an affair of concentration, or in numerical
+language of division.’
+Thus extensive quantity belongs to existents so far as
+the space and time of their space-time vary together ;
+they have intensive quantity so far as one or other
+remaining constant the other varies. In Kant’s language,
+in extensive quantity the idea of the parts makes that of
+the whole possible ; in intensive quantity the idea of the
+1 An excellent illustration of the difference between extensive and
+intensive quantity is provided by a problem which arises in psychology
+or psychophysics in connection with the estimate of just perceivable
+differences of length of lines as measured by the eye. With lines of
+moderate length, the just perceivable difference follows Weber’s law
+and is approximately a constant fraction of the length. But when the
+differences of length are larger we tend to equate not fractional but
+absolute differences, ¢.g. the difference of 5 and 7 inches seems equal to
+that of 10 and 12 inches, not to that of 10 to 14 inches, as it should
+if Weber’s law held. H. Ebbinghaus, from whom I borrow this
+account (Psychologie, vol. i. § 45, pp» 504-5, ed. 1, Leipzig, 1902)
+explains the reason very clearly. When the difference of length is very
+small we compare the two lengths taken altogether, measuring by the
+movement sensations of the eye; and we compare two impressions
+which have different strength or intensity. But when the differences
+are larger, we tend to superpose one line on the other and find out the
+actual difference by subtraction. "Thus in the second case we compare
+the lines as extensive quantities; in the first, we are as it were considering
+the lengths intensively. There is an apparent contradiction here with
+the statement of the text that extensive quantity arises out of the
+relation of the time to the space in spaces taken as wholes; whereas
+here we say that in taking the lines intensively we take them as wholes ;
+but a little reflection shows that the contradiction is only apparent.
+Measure-
+ment of
+intensity,

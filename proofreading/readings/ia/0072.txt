@@ -1,0 +1,49 @@
+Irreversi-
+bility of
+Time and
+a second
+dimension
+of Space.
+52 SPACE-TIME BK. I
+condition ; and therefore I shall try to make the connec-
+tion of Time’s properties and the dimensions of Space
+more explicit; hazardous as the undertaking is. It is
+essential to bear in mind the one-dimensionality of Time |
+and the independence of the three dimensions of Space of
+one another. I shall use capital letters to designate
+instants and small ones to designate points.
+Let us begin with the fact of irreversible, that is,
+determinate, order in time ; we can see then that a one-
+dimensional Space would not suffice to secure it. aA and
+6B are two point-instants. The points a and 4 which
+occur at those instants suffice to distinguish the instants
+as well as making them possible, but not to determine
+whether A is prior to B or posterior. So far as the
+points are concerned A might be before or after B in
+time. For the instant A is repeated in space at say the
+point a,, and if there were only one dimension of Space
+and we take the line ab as we may to represent the time-
+dimension as well, there would be nothing to distinguish
+aA from a,A, which has the same time. But a, might
+be on the other side of 4 from a and thus A might be
+either before or after B.1 Hence since the order is
+irreversible it follows that the instant A cannot be re-
+peated in the one-dimensional line ad. For it is clear
+A B A A B
+as a b a, a b
+A
+ay
+that A cannot be repeated at two points @ and a,, both
+on the same side of 4, because in that case their dates
+1 I assume the one-dimensional Space to be spatially ordered, as
+it empirically is (for our inquiry is an empirical analysis). Since order
+of Space is said later (p. 56) to be due to Time this may seem to be a
+circular procedure; but it is not really so. The argument is that
+empirical Time being intrinsically repeated in Space, its irreversibility
+is not secured by a one-dimensional Space, but requires a second
+dimension. In the end we see that its irreversibility in one-dimen-
+sional Space as expressed in the difference of right and left implies
+a second dimension, and’that a one-dimensional Space is in fact an
+abstraction." +, ~° NS
+YON s
+y,

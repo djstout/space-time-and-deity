@@ -1,0 +1,42 @@
+cx. vir WHOLE AND PARTS; NUMBER B15
+left when 2 is removed from 3 than what is added to
+2 in order to make 3. In any case it is a discovery that
+given a series of numbers, 2, 3, 4, etc., there is a num:
+ber, unity, belonging to the series and based on the same
+concurrence of Space and Time as the numbers, from which
+the other numbers may be derived by addition, when
+addition is suitably defined. I say, suitably defined ; for it
+is clear that though we may add together things, we do not
+add together numbers in the same sense ; but the sum of
+two numbers is the plan of a whole whose parts correspond
+to the parts of each of the two numbers when they are
+taken together. We discover in this way empirically that
+12 is 7+ 5 andI+tI is 2.
+Unity it may be observed in passing is different from
+aunit. It has sometimes been thought that a number is
+a multiplicity of equal units; but, as we have seen,
+number has nothing whatever to do with equality of parts
+in a whole. A unit is in fact a thing (or even a piece of
+Space or Time) which is used for purposes of measure-
+ment. Measurement is effected by securing correspond-
+ence with the series of numbers. The simplest and most
+convenient method of doing this in dealing with things
+is the adoption of a unit of the same stuff as the thing
+and taking wholes whose parts are each the unit thing.
+Finally, the reference of number to the corresponding
+parts of space and time within any space-time may
+serve to explain why as a matter of history the extension
+of the idea of number from integers to fractions, irra-
+tionals and other numbers has been accomplished in con-
+nection with geometrical facts and has arisen out of them.
+In this account of number I have ventured to differ
+from Messrs. Frege and Russell’s often-cited definition
+of cardinal number as the class of classes similar to a
+given class ; though it is clear that so far as my version
+of the matter may be taken to be correct it is arrived at
+by reflection on their doctrine and is suggested by it, and
+is merely a translation of it into metaphysical language.
+In fact they define number in extensional terms, which
+is proper to mathematics, while the account here given is
+Number in
+extension,

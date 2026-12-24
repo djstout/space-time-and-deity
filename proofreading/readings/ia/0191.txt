@@ -1,0 +1,44 @@
+cx.vr RELATIONS IN SPACE AND TIME 171
+indeed the vaguest word in the philosophical vocabulary,
+and it is often a mere word or symbol indicating some con-
+nection or other which is left perfectly undefined ; that is,
+relation is used as a mere thought, for which its equivalent
+in experience is not indicated. For Leibniz there is still an
+attachment left between the relations which are spatial and
+the Space we see. For empirical Space is but the confused
+perception by the senses of these intelligible relations.
+He never explains what the intelligible relations are. But
+our mathematical metaphysicians leave us in no doubt.
+“A relation,” says Mr. Russell (Principles of Mathematics,
+p- 95), “is a concept which occurs in a proposition in which
+there are two terms not occurring as concepts, and in
+which the interchange of the two terms gives a different
+proposition.” This is however a description of relation
+by its function in a proposition, and is a purely logical
+generalisation ; it does not profess to say what relations
+are in themselves. To do this, we must have recourse
+to the method used in defining numbers, which gives us
+constructions of thought, in terms of empirical things,
+that are a substitute for the so-called things or relations
+of our empirical world. An admirable statement of the
+spirit of this method has been supplied by Mr. Russell
+himself in an article in Scientia. Thus, for instance, if
+we define a point, e.g. the point at which a penny ts, by
+an order among perspectives of the penny, we are in fact
+1 “ Wherever possible, logical constructions are to be substituted for inferred
+entities [e.g., the cardinal number of two equally numerous collections].
+... The method by which the construction proceeds is closely
+analogous in these and all similar cases. Given a set of propositions
+nominally dealing with the supposed inferred entities, we observe the
+properties which are required of the supposed entities in order to
+make these propositions true. By dint of a little logical ingenuity,
+we then construct some logical function of less hypothetical entities
+which has the requisite properties. This constructed function we
+substitute for the supposed inferred entities, and thereby obtain a new
+and less doubtful interpretation of the body of propositions in question es
+(‘ The Relation of Sense-data to Physics,’ Sec. vi. Scientia, 1914. The
+article is now reprinted in Mysticism and Logic (London, 1918); the
+reference is to pp. 155-6. :
+‘What I imply in the text is that number, thing, relation, are
+directly experienced, and that metaphysics has to describe what is
+thus directly experienced. This is attempted in Bk. II.

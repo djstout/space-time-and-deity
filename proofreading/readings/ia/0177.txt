@@ -1,0 +1,41 @@
+cu.v MATHEMATICAL SPACE AND TIME 157
+any other science, proceeds by means of axioms, definitions,
+and postulates, to discover what may be learnt about
+figures in space and, in general, about spatial relations.
+Thus Euclid from his premisses arrives at properties of
+triangles. The axioms and postulates of geometry are
+its hypotheses. Even the assumption of points when
+they are given a semi-independent existence in order to
+give support to the imagination is hypothetical. But
+Euclid’s axioms are not the only ones out of which a
+body of geometrical truths can be constructed which still
+are applicable to empirical Space. There are many
+geometries though there is but one Space. Strictly
+speaking, it is only by a mistake of language that we
+speak of non-Euclidean Space or even of Euclidean Space ;
+we have only Euclidean or non-Euclidean geometry. In
+the first place, while Euclidean geometry is metrical and
+involves magnitude and measurement, there is the more
+abstract geometry of position, or projective geometry,
+“‘which involves only the intersectional properties of
+points, lines, planes, etc.,”* and in metric geometry there
+are the modern systems which introduce notions of order
+or motion. But besides these there are the geometries,
+still three-dimensional, which are not Euclidean at all.
+The late H. Poincare, as is well known, thought that it
+was impossible and indeed meaningless to ask whether
+Euclid or these other geometries were true. They differ
+not in respect of truth but of practical convenience.
+Euclid’s is the most convenient. It is by no means
+involved in empirical Space that a straight line should
+be the shortest between two points. Poincaré imagines
+a spherical world where the temperature changes from
+centre to circumference, and bodies shrink or grow with
+the fall or rise of the temperature. Apparently such a
+geometry (in which the shortest lines are circles) would
+apply to empirical Space “within the possible error of
+observation.” ? In other words, the difference of its
+1 Fundamental Concepts of Algebra and Geometry, by J. Wesley
+Young, p. 135 (New York, 1911), to which I am deeply indebted in
+what follows for information.
+2 J. W. Young, Mc. cit. p. 23.

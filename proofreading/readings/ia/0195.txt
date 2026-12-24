@@ -1,0 +1,40 @@
+cu.vi RELATIONS IN SPACE AND TIME Ls
+Space and Time, whatever value it possesses for scientific
+purposes, is not intrinsically metaphysical.
+We are now, however, in a position to contrast Mathe-
+the metaphysical method with the mathematical. The mae
+method of metaphysics is analytical. It takes experience, of Space.
+that is, what is experienced (whether by way of con-
+templation or enjoyment), and dissects it into its con-
+stituents and discovers the relations of parts of experience
+to one another in the manner I have attempted to describe
+in the Introduction. But mathematics is essentially a
+method of generalisation. Partly that generalising spirit
+is evidenced by the extension of its concepts beyond their
+first illustrations. This has been noted already. But
+more than this, it is busy in discussing what may be
+learned about the simplest features of things. |Mathe-
+matics as a science, says Mr. Whitehead, ‘“ commenced
+when first some one, probably a Greek, proved proposi-
+tions about amy things or about some things without
+specification of particular things. These propositions
+were first enunciated by the Greeks for geometry ; and
+accordingly geometry was the great Greek mathematical
+science.” * This is an admirable statement of the spirit of
+the science and of why it outgrew the limits of geometry.
+It also indicates why when mathematics is pushed to its
+farthest limits it becomes indistinguishable from logic.
+On this conception our starting-point is things, and we
+discuss their simplest and most general characters. They
+have being, are entities; they have number, order, and
+relation, and form classes. These are wide generalities
+about things. Accordingly geometry turns out in the
+end to be a specification of properties of number. In
+treating its subject mathematics proceeds analytically in
+the sense of any other science: it finds the simplest
+principles from which to proceed to the propositions it is
+concerned with. But it is not analytical to the death as
+metaphysics is. Existence, number and the like are for
+it simply general characters of things, categories of things,
+if the technical word be preferred. Now an analysis of
+1 Introduction to Mathematics, p. 14.
