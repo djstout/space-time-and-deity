@@ -7,6 +7,11 @@ misprints (listed in proofreading/book-errors.md and in the note on the text).
 """
 
 PROOFREADING = [
+    (1288, "my mind when |\nacted", "my mind when I\nacted"),
+    (114, "cannot do it, Sir, because i", "cannot do it, Sir, because——”"),
+    (1187, "SPps149c8:", "3 Pp. 149 ff."),                      # the page's third note, read as a library stamp
+    (1187, "Ursprumg", "Ursprung"),
+    (1167, "Aoywrpg tive v0, 52 b.", "Λογισμῷ τινι νόθῳ, 52 b."),
     # found by comparing with the 1927 printing, which reads these the same as the 1920 scan
     (48, "pp. 323 Hh,", "pp. 323 ff."),
     (67, "continuum atall.", "continuum at all."),
@@ -77,13 +82,13 @@ PROOFREADING = [
     (1307, "1 mean by", "I mean by"),
     (1308, "though 1 see", "though I see"),
     (1316, "note, 1 may refer", "note, I may refer"),
-    # misprints
-    (1436, "the part of, a mind", "the part of a mind"),        # a stray comma
-    (1314, "an object is beautful is not", "an object is beautiful is not"),
     (1055, "Bk. Tot: 258 1, ‘(p. 128, ed. 1727:", "Bk. II. pt. 2, § 1, p. 128, ed. 1727:"),
     (1144, "article, • Über Gefühlsempfindungen ‘(Ztft.", "article, ‘Über Gefühlsempfindungen’ (Ztft."),
     (1408, "experience. ‘They appeal", "experience. They appeal"),
     (40, "two objects 1 experience", "two objects I experience"),
+    # the book's own misprints (proofreading/book-errors.md)
+    (1436, "the part of, a mind", "the part of a mind"),        # a stray comma
+    (1314, "an object is beautful is not", "an object is beautiful is not"),
 ]
 
 

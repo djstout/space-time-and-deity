@@ -2,7 +2,7 @@
 """Typeset the Anamnesis Edition as a PDF: a 6 × 9 inch book with page numbers, running heads, a contents page with
 page numbers, and every footnote and index link working inside the PDF.
 
-    python3 scripts/build_pdf.py      # reads the built EPUB, writes build/Thirty Years of Psychical Research.pdf
+    python3 scripts/build_pdf.py      # reads the built EPUB, writes build/Space, Time, and Deity.pdf
 
 Needs WeasyPrint (brew install weasyprint). It reads the EPUB rather than the OCR, so the PDF always matches the
 EPUB: run scripts/build_epub.py first.
@@ -16,8 +16,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EPUB = ROOT / "build" / "Thirty Years of Psychical Research.epub"
-OUT = ROOT / "build" / "Thirty Years of Psychical Research.pdf"
+EPUB = ROOT / "build" / "Space, Time, and Deity.epub"
+OUT = ROOT / "build" / "Space, Time, and Deity.pdf"
 
 PRINT_CSS = """
 @page {
@@ -109,9 +109,9 @@ def main():
     css = (oebps / "style.css").read_text(encoding="utf-8")
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/>
-<title>Thirty Years of Psychical Research</title>
-<meta name="author" content="Charles Richet"/>
-<meta name="description" content="Third impression, revised with additions (1925), Anamnesis Edition"/>
+<title>Space, Time, and Deity</title>
+<meta name="author" content="Samuel Alexander"/>
+<meta name="description" content="First edition (1920), both volumes, with the Preface to the New Impression (1927), Anamnesis Edition"/>
 <style>{css}</style><style>{PRINT_CSS}</style></head>
 <body>
 {chr(10).join(sections)}

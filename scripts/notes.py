@@ -28,6 +28,8 @@ PUNCT_SYMBOL = r"[!?]"     # a figure read as ! or ?: only after a stop or a clo
 # where the mark stands)], one for each note on the page, in order. The readings often take a superior figure for a
 # closing quotation mark, or drop it.
 MARKS = {
+    1187: [("quality. t Similarly", "quality.⟨⟩ Similarly"), ("contents” 2:", "contents”⟨⟩:"),
+           ("nothing more. “What", "nothing more.⟨⟩ What")],
     1130: [("E. B. Holt.’ According", "E. B. Holt.⟨⟩ According"), ("provoking specific 2 neural", "provoking specific⟨⟩ neural")],
     1265: [("properly qualities. ‘Strangely", "properly qualities.⟨⟩ Strangely")],
     40: [("distinct,’ you", "distinct,⟨⟩ you")],
@@ -131,7 +133,6 @@ MARKS = {
     1183: [(' and not with its quality.', ' and not with its quality.⟨⟩')],
     1184: [(' but only that of consciousness.', ' but only that of consciousness.⟨⟩')],
     1185: [('lly enables us to do. ‘', 'lly enables us to do.⟨⟩')],
-    1187: [('ensity as well as quality.', 'ensity as well as quality.⟨⟩'), ('nothing more.', 'nothing more.⟨⟩')],
     1188: [('of the subject. But', 'of the subject.⟨⟩ But')],
     1192: [('possible to state.', 'possible to state.⟨⟩')],
     1199: [('the last of these researches,', 'the last of these researches,⟨⟩')],
@@ -182,6 +183,10 @@ MARKS = {
 }
 # Quotation marks and the like, read on the scan, in the text with its marks: (as read, as printed); each once.
 FIXES = [
+    ("p. 181b.\u2028| See Burnet, Gk. Phil.\u2028Pt. i.", "p. 181b. See Burnet, Gk. Phil. Pt. i."),   # one paragraph
+    ("A Reading of\u2028Earth.", "A Reading of Earth."),
+    ("the SouthEastern Union", "the South-Eastern Union"),
+    ("vol. iii. p. 424) •", "vol. iii. p. 424)."),
     ("the working ‘of two laws", "the working of two laws"),
     ("the “substance”’ which", "the “substance” which"),
     ("or “like ‘—the", "or ‘like’—the"),

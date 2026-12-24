@@ -1,4 +1,4 @@
-"""Draft of the index (PDF 259–261) in reading order, column by column.
+"""Draft of the index (PDF 1451–1457, Volume II) in reading order, column by column.
 
 The Archive's hOCR now and then runs a line of the left column on into the right one, so its lines (and the vote's
 text, which follows them) can interleave the columns. Here the hOCR's words are placed by their boxes: each page is

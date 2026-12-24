@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a build: structure, links, footnotes, figures, page markers, and leftovers from the OCR.
 
-    python3 scripts/check_epub.py                     # checks build/Thirty Years of Psychical Research.epub
+    python3 scripts/check_epub.py                     # checks build/Space, Time, and Deity.epub
     python3 scripts/check_epub.py --show split_para   # lists the cases of one check
 
 Exits with 1 if anything structural is wrong or any leftover count is above zero.
@@ -17,7 +17,7 @@ from xml.dom import minidom
 
 from PIL import Image
 
-DEFAULT = Path(__file__).resolve().parent.parent / "build" / "Thirty Years of Psychical Research.epub"
+DEFAULT = Path(__file__).resolve().parent.parent / "build" / "Space, Time, and Deity.epub"
 
 
 def plain(s):
@@ -95,7 +95,9 @@ def main():
         # a straight quotation mark the typesetting missed
         "straight_quote": [p for p in body if re.search(r"[\"']", p)],
         # a quotation mark between two letters ("the“word")
-        "glued_quote": [p for p in body if re.search(r"[a-z][“‘][a-z]|[a-z]”[a-z]", p, re.I)],
+        # M‘Dougall: the printer's turned comma for Mc, before a capital
+        "glued_quote": [p for p in body if re.search(r"[a-z][“‘][a-z]|[a-z]”[a-z]", re.sub(r"\bM‘(?=[A-Z])", "Mc", p),
+                                                     re.I)],
         # a word still broken by a line-end hyphen ("con- sideration")
         "broken_hyphen": [p for p in body if re.search(r"[a-z]- (?!or |and |to )[a-z]", p)],
         # an asterisk that should have been a footnote link
@@ -119,7 +121,7 @@ def main():
     for n, ref in broken[:15]:
         print(f"      {n} -> {ref}")
     print(f"  books, chapters           : {sum(1 for n in text_files if re.search(r'/book\d[.]xhtml$', n))}, "
-          f"{sum(1 for n in text_files if re.search(r'/b\d-(ch)?\d+[.]xhtml$', n))}")
+          f"{sum(1 for n in text_files if re.search(r'/b\dch\d+[.]xhtml$', n))}")
     print(f"  figures                   : {len(re.findall(r'class="figure[ "]', all_text))}")
     print(f"  footnotes                 : {notes} (markers {refs})")
     print(f"  page markers              : {all_text.count('epub:type=\"pagebreak\"')}")

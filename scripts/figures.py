@@ -66,7 +66,7 @@ def main():
             im = im.rotate(-90 * turns, expand=True)
         if kind == "line":
             im = ImageOps.autocontrast(im, cutoff=(2, 8))
-            im = im.point(lambda v: 255 if v > 215 else int(v * 0.85))
+            im = im.point(lambda v: 255 if v > 160 else int(v * 0.7))     # the paper and its stains white
         else:       # the halftone's screen softened, so that it neither beats when shrunk nor swells the file
             im = ImageOps.autocontrast(im.filter(ImageFilter.GaussianBlur(1.2)), cutoff=(0.5, 0.5))
         if max(im.size) > LONGEST:

@@ -66,7 +66,7 @@ VERSE_INDENT = 110     # pixels in from the fitted left edge: verse, or a line s
 SHORT = 150            # pixels short of the right edge: a paragraph's last line
 INDENT = 35            # pixels in from the fitted left edge: a paragraph's first line (the indent is about 80)
 FIRST, LAST = 9, 1449  # the Preface to the last page of Book IV (Volume II's pages are PDF page + 1000)
-SKIP = set(range(13, 21)) | set(range(1011, 1020))   # the Contents (set from scripts/contents.py)
+SKIP = set(range(13, 21)) | set(range(1011, 1020))   # the Contents of each volume (pp. ix–xvi, ii. vii–xv)
 
 # Passages set wholly in the smaller type, which are text, not quotations: the Postscript to the Preface and the three
 # Supplementary Notes. PDF page -> the first line of the page that is in it.
@@ -150,7 +150,7 @@ LINE_STARTS = {
     (1385, "• I may pause"): "I may pause",          # a speck before the line
 }
 HAND_LINES = {}
-NOTES_AT = {112: "‘Report", 346: "1 The subject is", 1193: "knowledge as well"}
+NOTES_AT = {112: "‘Report", 329: "Ebbinghaus, Psychologie", 1147: "as that of the quality", 1154: "ence is to", 1242: "later to come together", 346: "1 The subject is", 1193: "knowledge as well"}
 NOTE_RUN_ON = []
 STANZA_BEFORE = []
 VERSE_SET_IN = []

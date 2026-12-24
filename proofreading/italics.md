@@ -773,7 +773,6 @@ By scripts/find_italics.py from the slant of each word. Mark a wrong row `drop`,
 | 1167 | Anschauung |  |  |
 | 1167 | Empfindung |  |  |
 | 1167 | Wahrnehmung |  |  |
-| 1167 | Aoywrpg tive v0 |  |  |
 | 1168 | consciousness |  |  |
 | 1169 | ab |  | drop |
 | 1169 | are |  |  |
@@ -814,7 +813,7 @@ By scripts/find_italics.py from the slant of each word. Mark a wrong row `drop`,
 | 1187 | Encycl |  |  |
 | 1187 | Brit |  |  |
 | 1187 | Psychological Principles |  |  |
-| 1187 | Ueber den psychologischen Ursprumg der Raumvorstellung |  |  |
+| 1187 | Ueber den psychologischen Ursprung der Raumvorstellung |  | keep |
 | 1188 | Manual |  |  |
 | 1192 | not |  | drop |
 | 1193 | of |  | drop |
@@ -1084,7 +1083,8 @@ By scripts/find_italics.py from the slant of each word. Mark a wrong row `drop`,
 | 1440 | is |  |  |
 | 1440 | The Ring and the Book |  |  |
 | 1442 | of |  | drop |
-| 1442 | Reading of Earth |  |  |
+| 1442 | Reading of Earth |  | drop |
+| 1442 | A Reading of Earth |  | keep |
 | 1443 | of |  | drop |
 | 1443 | Varieties |  |  |
 | 1445 | in God’s good time |  |  |

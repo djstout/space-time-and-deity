@@ -38,7 +38,7 @@ By scripts/margin_notes.py, from the vote, each checked against the Contents (an
 | 64 | 44 | 706 | The interdependence of Space and Time. (1) Time and Space. |
 | 67 | 47 | 830 | (2) Space and Time. |
 | 68 | 48 | 1741 | Repetition in Space and Time. |
-| 70 | 50 | 1890 | The three dimensions of Space, and the characters of onedimensional Time. |
+| 70 | 50 | 1890 | The three dimensions of Space, and the characters of one-dimensional Time. |
 | 72 | 52 | 694 | Irreversibility of Time and a second dimension of Space. |
 | 74 | 54 | 947 | Betweenness of Time and a third dimension of Space. |
 | 76 | 56 | 676 | Order. |
