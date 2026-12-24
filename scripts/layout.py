@@ -150,7 +150,7 @@ LINE_STARTS = {
     (1385, "• I may pause"): "I may pause",          # a speck before the line
 }
 HAND_LINES = {}
-NOTES_AT = {112: "‘Report", 1193: "knowledge as well"}
+NOTES_AT = {112: "‘Report", 346: "1 The subject is", 1193: "knowledge as well"}
 NOTE_RUN_ON = []
 STANZA_BEFORE = []
 VERSE_SET_IN = []

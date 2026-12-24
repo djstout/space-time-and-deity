@@ -28,6 +28,11 @@ PUNCT_SYMBOL = r"[!?]"     # a figure read as ! or ?: only after a stop or a clo
 # where the mark stands)], one for each note on the page, in order. The readings often take a superior figure for a
 # closing quotation mark, or drop it.
 MARKS = {
+    40: [("distinct,’ you", "distinct,⟨⟩ you")],
+    346: [("within it. ‘", "within it.⟨⟩")],
+    1121: [("Bosanquet, ‘that", "Bosanquet,⟨⟩ that")],
+    1343: [("W. James ‘describes as « a character", "W. James⟨⟩ describes as “a character")],
+    1440: [("the soul. “1", "the soul.”⟨⟩")],
     23: [('hence.” “!', 'hence.”⟨⟩')],
     31: [('aware’;', 'aware⟨⟩;')],
     36: [('ere the object is physical.', 'ere the object is physical.⟨⟩')],
@@ -173,6 +178,89 @@ MARKS = {
     1445: [('There is an old question', 'There is an old question⟨⟩')],
     1446: [(' to assuage God’s suffering.', ' to assuage God’s suffering.⟨⟩')],
 }
+# Quotation marks and the like, read on the scan, in the text with its marks: (as read, as printed); each once.
+FIXES = [
+    ("the working ‘of two laws", "the working of two laws"),
+    ("the “substance”’ which", "the “substance” which"),
+    ("or “like ‘—the", "or ‘like’—the"),
+    ("“Vd go", "“I’d go"),
+    ("is largely ‘derived", "is largely derived"),
+    ("the two #’ s of", "the two b’s of"),
+    ("subjects “(granted", "subjects” (granted"),
+    ("is y ‘= 4ax", "is y² = 4ax"),
+    ("] ‘) The relation", "]) The relation"),
+    ("between • difference or interval’", "between ‘difference or interval’"),
+    ("‘“And’ means combination and ‘but ‘disjunction", "‘And’ means combination and ‘but’ disjunction"),
+    ("other persons ‘bodies.", "other persons’ bodies."),
+    ("• Matter and Ether, ‘Adamson", "‘Matter and Ether,’ Adamson"),
+    ("But’ mechanism’ or", "But ‘mechanism’ or"),
+    ("quality /’ and", "quality l′ and"),
+    ("to the level L’.", "to the level L′."),
+    ("quality / ‘constitute", "quality l′ constitute"),
+    ("] ‘“we must assume", "] “we must assume"),
+    ("• The Status of Sense-Data ‘)", "‘The Status of Sense-Data’)"),
+    ("• Basis of Realism’", "‘Basis of Realism’"),
+    ("has * knowledge ‘of them", "has ‘knowledge’ of them"),
+    ("what it’ contemplates’", "what it ‘contemplates’"),
+    ("“behaviourism ‘which", "‘behaviourism’ which"),
+    ("sense of • mine’", "sense of ‘mine’"),
+    ("• The Coming Philosophy’", "‘The Coming Philosophy’"),
+    ("« Foundations and Sketch-plan", "‘Foundations and Sketch-plan"),
+    ("« integration “as Mr. Watt", "“integration” as Mr. Watt"),
+    ("vol. vi. Are the intensity", "vol. vi. ‘Are the intensity"),
+    ("quantitative?’ IT. § 1.)", "quantitative?’ II. § 1.)"),
+    ("“‘Sensation in", "“Sensation in"),
+    ("so-called “extensity’", "so-called ‘extensity’"),
+    ("in turn’ enjoys ‘its", "in turn ‘enjoys’ its"),
+    ("intensity. “The fact", "intensity. The fact"),
+    ("both’ localised’", "both ‘localised’"),
+    ("a “localised ‘sensation", "a ‘localised’ sensation"),
+    ("T. P. Nunn:’ Are", "T. P. Nunn: ‘Are"),
+    ("‘felt contour, ; for", "‘felt contour,’ for"),
+    ("Scott,’ On the", "Scott, ‘On the"),
+    ("the two women “(Life", "the two women” (Life"),
+    ("“to be”’’ in", "“to be”’ in"),
+    ("• Collective willing and truth ‘(Mind", "‘Collective willing and truth’ (Mind"),
+    ("‘correctly? I am", "‘correctly.’ I am"),
+    ("• Local Patriotism", "‘Local Patriotism"),
+    ("the’ person’", "the ‘person’"),
+    ("« Conational Psychology.’", "‘Conational Psychology.’"),
+    ("• Collective willing and truth’ I", "‘Collective willing and truth’ I"),
+    ("persons ‘property)", "persons’ property)"),
+    ("• Notes on the theory of value, ‘describing", "‘Notes on the theory of value,’ describing"),
+    ("lower “values’", "lower ‘values’"),
+    ("happiness,” ‘< and said", "happiness,” “and said"),
+    ("is:” free, as being", "is: “free, as being"),
+    ("The phrase « free and", "The phrase “free and"),
+    ("• Freedom ‘in", "‘Freedom’ in"),
+    ("when ‘he protests", "when he protests"),
+    ("sensa.’ ‘The spatio", "sensa.’ The spatio"),
+    ("be “transformed’", "be ‘transformed’"),
+    ("becoming”’ which", "becoming” which"),
+    ("Mr. M ‘Dougall", "Mr. M‘Dougall"),
+    ("God’s “knowing’ is", "God’s ‘knowing’ is"),
+    ("his” knowledge’", "his ‘knowledge’"),
+    ("or « consciousness as such”", "or “consciousness as such”"),
+    ("etc.’’),", "etc.”),"),
+    ("praise’’ are", "praise” are"),
+    ("feeling of” blessedness", "feeling of “blessedness"),
+    ("uneasiness.”’ Worship", "uneasiness.” Worship"),
+    ("(iii. 305). ‘There is", "(iii. 305). There is"),
+    ("heart”’ but", "heart” but"),
+    ("character’ a feeling", "character a feeling"),
+    ("« morality is the nature of things. “The history", "“morality is the nature of things.” The history"),
+    ("deity. • We have", "deity. We have"),
+    ("time.” Evil, O Glaucon, “says", "time. “Evil, O Glaucon,” says"),
+    ("dialogue,” will not vanish", "dialogue, “will not vanish"),
+    ("“If our ideals,”” says", "“If our ideals,” says"),
+    ("‹ The elements of experience and their", "‘The elements of experience and their"),
+    ("1911. Seealso", "1911. See also"),
+    ("“Horw os Kexpwopdrirra: (De az. iii. 2).", "Ἔστιν ὡς κεχρωμάτισται (De an. iii. 2)."),
+    ("| « You dedicate", "| “You dedicate"),
+    ("pp » 504-5", "pp. 504-5"),
+]
+
+
 # A note on a note: PDF page -> (text in the note before, with ⟨⟩ where the last note's mark stands).
 NOTE_IN_NOTE = {1192: ("remembering emotions, 1 but", "remembering emotions,⟨⟩ but")}
 
@@ -222,6 +310,17 @@ def stray_quotes(body):
         if m.start() and re.match(r"[\w.,;:)]", body[m.start() - 1]) and re.match(r"\s|$", body[m.end():m.end() + 1]):
             out.append((m.start(), m.end()))
     return out
+
+
+def stray_openers(para):
+    """An opening quotation mark just after a note's mark, which nothing in the paragraph closes, is the figure read
+    twice."""
+    for m in reversed(list(re.finditer(r"(?<=\]) ([‘“])(?=\w)", para))):
+        a, b = ("‘", "’") if m.group(1) == "‘" else ("“", "”")
+        rest = para[m.end():]
+        if len(re.findall(rf"{b}(?!\w)", rest)) <= rest.count(a):
+            para = para[:m.start()] + " " + para[m.end():]
+    return para
 
 
 def printed_style(s):
@@ -330,7 +429,14 @@ def main():
             l = f"[^{n}]: {body}"
         page_lines.append(l)
     emit_page()
-    OUT.write_text(printed_style("\n".join(out)), encoding="utf-8")
+    text = "\n".join(l for l in out if l is not None)
+    for old, new in FIXES:
+        if text.count(old) != 1:
+            sys.exit(f"FIXES: {old!r} occurs {text.count(old)} times")
+        text = text.replace(old, new)
+    text = text.replace("Brit. Fourn.", "Brit. Journ.")          # the italic J read as F
+    text = "\n".join(stray_openers(l) for l in text.split("\n"))
+    OUT.write_text(printed_style(text), encoding="utf-8")
     REPORT.write_text("# Notes to check on the scan\n\n| PDF | chapter | notes | problem |\n|---|---|---|---|\n"
                       + "\n".join(report) + "\n", encoding="utf-8")
     print(f"{len(notes)} notes; {unmatched} pages with marks to settle; {len(report)} lines in {REPORT.name}")

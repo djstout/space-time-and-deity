@@ -76,4 +76,5 @@ PROOFREADING = [
     (1055, "Bk. Tot: 258 1, ‘(p. 128, ed. 1727:", "Bk. II. pt. 2, § 1, p. 128, ed. 1727:"),
     (1144, "article, • Über Gefühlsempfindungen ‘(Ztft.", "article, ‘Über Gefühlsempfindungen’ (Ztft."),
     (1408, "experience. ‘They appeal", "experience. They appeal"),
+    (40, "two objects 1 experience", "two objects I experience"),
 ]
