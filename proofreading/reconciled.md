@@ -33647,7 +33647,7 @@ and at the same time to insist that deity is a quality and
 not a value, that I will linger yet awhile upon the topic.
 In its essence religious sentiment is not a matter of value
 or appreciation at all. It is the crude recognition on
-the part of a mind that there is something with a dis-
+the part of, a mind that there is something with a dis-
 tinctive quality above his own distinctive quality of mind.
 
 ---

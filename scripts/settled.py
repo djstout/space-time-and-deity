@@ -483,7 +483,7 @@ SETTLED = {
     (1084, "on ' ' The Place of Biology ⏎"): "on ' The Place of Biology ⏎",
     (1084, "Mechanism . ' See ⏎"): "Mechanism . ' See ⏎",
     (1201, '. " he misreference of'): '. The misreference of',
-    (1436, 'of , a'): 'of a',
+    (1436, 'of , a'): 'of , a',
     (1436, 'mind that'): 'mind that',
     (13, ". ' Enjoyed"): ". ' Enjoyed",
     (14, '⏎ a ¢ ⏎'): '⏎ PAGE ⏎',
