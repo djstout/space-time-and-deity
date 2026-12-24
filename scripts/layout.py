@@ -56,265 +56,201 @@ def measure(p):
     """The page's body pitch, and from it: the pitch at or below which a line is in the smaller type; the pitch up to
     which it is if the reading's size is small too, and that size; the space above the notes (wider than any pitch
     within the text); and the space above small type at the foot of a page that marks it as notes even with no figure.
-    The book sets its body at a pitch of about 79 pixels throughout, its notes and quotations at about 57."""
-    pitch = 79
-    return {"small": 68, "tie": 72, "tie_size": 52, "note_gap": 95, "continued_gap": 130}
+    The book sets its body at a pitch of about 60 pixels throughout, its notes and quotations at about 50; the passages
+    of SMALL_TEXT are wholly in the smaller type, their notes smaller still."""
+    if p in SMALL_TEXT:
+        return {"small": 0, "tie": 0, "tie_size": 0, "note_gap": 62, "continued_gap": 90}
+    return {"small": 53, "tie": 57, "tie_size": 47, "note_gap": 67, "continued_gap": 88}
 
 VERSE_INDENT = 110     # pixels in from the fitted left edge: verse, or a line set like it
-SHORT = 190            # pixels short of the right edge: a paragraph's last line
-INDENT = 35            # pixels in from the fitted left edge: a paragraph's first line (the indent is about 70)
-FIRST, LAST = 11, 646  # the Preface to the last page of the Conclusion
-SKIP = {14, 16, 17, 18, 19, 20, 21, 22, 67, 68, 417, 418}   # blank, the Contents (set from scripts/contents.py), half-titles
+SHORT = 150            # pixels short of the right edge: a paragraph's last line
+INDENT = 35            # pixels in from the fitted left edge: a paragraph's first line (the indent is about 80)
+FIRST, LAST = 9, 1449  # the Preface to the last page of Book IV (Volume II's pages are PDF page + 1000)
+SKIP = set(range(13, 21)) | set(range(1011, 1020))   # the Contents (set from scripts/contents.py)
+
+# Passages set wholly in the smaller type, which are text, not quotations: the Postscript to the Preface and the three
+# Supplementary Notes. PDF page -> the first line of the page that is in it.
+SMALL_TEXT = {11: 20, 12: 0, 1198: 16, 1199: 0, 1200: 0, 1201: 0, 1202: 0, 1253: 3, 1254: 0, 1255: 0, 1356: 17,
+              1357: 0, 1358: 0}
+
+
+def chapter(n, title):
+    return f"## Chapter {n}: {title}"
+
 
 # The book's structure, each line checked on the scan: (PDF page, first line, how many lines, what they become).
-# Headings are set in the text's own wording (it differs here and there from the Contents); a note mark stays a figure.
-# The Book titles stood above the first page of Book I and IV (dropped with the running heads) and on the half-titles
-# of Books II and III (not read): they are set before the first heading of each.
+# Headings are set in the text's own wording, in title case (the book sets them in capitals and small capitals); a
+# note mark stays a figure. A heading the readings dropped with the running heads (a section that begins at the top of
+# a page; the Introduction's title) is set before the page's first line (0 lines replaced). The Book titles stood on
+# half-titles, which are not read.
 STRUCTURE = [
-    (11, 0, 1, ["# Preface"]),
-    (12, 0, 2, []),                                                     # running head: viii PREFACE
-    (12, 10, 2, ["## Abstract of Preface to Second French Edition"]),
-    (12, 36, 6, []),        # the note on abbreviations at the foot of p. viii, set after the Preface (below)
-    (13, 0, 2, []),                                                     # running head: PREFACE ix
-    (15, 0, 1, ["> Note.—For the bibliography, which has no pretensions to be complete, the following abbreviations have been adopted: A. S. P. for the Annales des Sciences Psychiques; P. S. P. R. for the Proceedings of the Society for Psychical Research; J. S. P. R. for the Journal of the Society for Psychical Research; and Am. S. P. R. for the Proceedings of the American Society of the same name.", "# Translator’s Note"]),
-    (15, 31, 2, ["{signature} Stanley De Brath.", "{signature} Weybridge, July, 1922."]),
-    (23, 0, 2, ["# Book I: Concerning Metapsychics in General", "## 1. Definition and Classification"]),
-    (26, 19, 1, ["## 2. Is There a Science of Metapsychics?"]),
-    (35, 15, 1, ["## 3. Historical Summary"]),
-    (35, 28, 1, ["### 1. The Mythical Stage"]),
-    (41, 25, 1, ["### 2. The “Magnetic” Stage1"]),
-    (45, 0, 1, ["### 3. The Spiritist Stage"]),
-    (50, 15, 1, ["### 4. The Scientific Stage"]),
-    (58, 8, 1, ["## 4. Mediums"]),
-    # the formulas set apart, as text; the book prints the powers of the first and second the wrong way about (α to
-    # the power p; 5 to the power ⅙), which p. 147 sets right: proofreading/book-errors.md
-    (77, 28, 3, ["{formula} S!/(α! β!) × pᵅqᵝ"]),
-    (78, 2, 3, ["{formula} (1×2×3×4×5×6×7×8×9×10×11×12)/((1×2×3×4×5)(1×2×3×4×5×6×7)) × (1/6)⁵ × (5/6)⁷ = about 1/40"]),
-    (69, 0, 3, ["# Book II: Subjective Metapsychics", "## Chapter I: On Subjective Metapsychics in General",
-                "### 1. The Limits of Psychic and Metapsychic Science"]),
-    (75, 11, 1, ["### 2. Chance and Mathematical Probability in Metapsychic Facts"]),
-    (79, 29, 1, ["### 3. Concerning Errors of Observation"]),
-    (84, 0, 3, ["## Chapter II: On Cryptesthesia (Lucidity) in General", "### 1. Definition and Classification"]),
-    (85, 0, 1, ["### 2. Connection of Cryptesthesia with Lucidity and Telepathy"]),
-    (89, 30, 2, ["### 3. Phenomena of Normal Psychology Having Only the Semblance of Cryptesthesia"]),
-    (102, 25, 1, ["### 4. Classification of the Modes of Cryptesthesia"]),
-    (105, 0, 3, ["## Chapter III: Experimental Cryptesthesia", "### 1. Cryptesthesia in Normal Individuals"]),
-    (119, 11, 1, ["### 2. Cryptesthesia under Hypnotism and Magnetic Treatment"]),
-    (120, 0, 1, ["#### (a) Magnetic Emanations"]),
-    (127, 34, 1, ["#### (b) The Development of Cryptesthesia by Hypnotism"]),
-    (134, 6, 1, ["### 3. Cryptesthesia under Hypnotism"]),
-    (135, 2, 1, ["#### (a) Experiments on Hypnotized Subjects"]),
-    (154, 9, 1, ["#### (b) Conclusions"]),
-    (156, 3, 2, ["### 4. Cryptesthesia Under Spiritist Conditions", "#### (a) Summary of the Facts"]),
-    (167, 39, 1, []),                                                   # the formula's S!, set in the line
-    (167, 41, 1, []),                                                   # and its α! β!
-    (187, 37, 1, ["#### (b) Investigation with a Hidden Alphabet"]),
-    (193, 0, 1, ["#### (c) Cross-Correspondences"]),
-    (196, 29, 1, ["### 5. Cryptesthesia Among Sensitives"]),
-    (197, 15, 1, ["#### (a) Psychometry, or Pragmatic Cryptesthesia"]),
-    (205, 23, 1, ["#### (b) Transfer of Sensibility"]),
-    (220, 11, 1, ["#### (c) Crystal Vision"]),
-    (223, 29, 1, ["### 6. Conclusions on Experimental Cryptesthesia"]),
-    (228, 3, 1, ["### 7. On the Identification of Spiritist Personalities"]),
-    (240, 26, 1, ["### 8. Xenoglossis"]),
-    (248, 0, 2, ["## Chapter IV: The Divining-Rod"]),
-    (248, 8, 1, ["### 1. Historical"]),
-    (250, 5, 1, ["### 2. Summary of the Facts"]),
-    (255, 26, 1, ["### 3. Concerning Rhabdic Force"]),
-    (258, 18, 1, ["### 4. Deductions from the Point of View of Cryptesthesia"]),
-    (260, 0, 2, ["## Chapter V: Metapsychism in Animals"]),
-    (265, 0, 4, ["## Chapter VI: Sporadic Cryptesthesia", "### A. Monitions1", "#### I. On Monitions in General",
-                 "##### 1. Classification and Definition"]),
-    (268, 14, 2, ["##### 2. Conditions Necessary that Monitions Should Be Regarded as Such"]),
-    (272, 30, 1, ["##### (a) The Hypothesis of Chance Coincidence"]),
-    (276, 7, 1, ["##### 3. Conditions Under Which Monitions Occur"]),
-    (280, 18, 1, ["##### 4. The Symbolical Form Taken by Monitions"]),
-    (285, 22, 1, ["##### 5. Monitions and the Telepathic Hypothesis"]),
-    (287, 29, 1, ["##### 6. On the Frequency of Monitions"]),
-    (290, 7, 2, ["#### II. On Certain Monitions (Not Collective) Other Than Monitions of Death"]),
-    (302, 30, 1, ["#### III. Monitions of Death"]),
-    (345, 18, 1, ["##### Conclusions"]),
-    (348, 15, 1, ["#### IV. Collective Monitions"]),
-    (350, 35, 1, ["##### (a) Collective Monitions, Non-simultaneous and Non-identical"]),
-    (354, 22, 1, ["##### (b) Simultaneous and Collective Monitions"]),
-    (362, 13, 1, ["##### Conclusions"]),
-    (364, 0, 3, ["## Chapter VII: Premonitions", "### 1. On Premonitions in General"]),
-    (368, 9, 2, ["### 2. Auto-Premonitions", "#### (a) Of Sickness"]),
-    (374, 9, 1, ["#### (b) Auto-Premonitions of Accidental Death"]),
-    (376, 6, 1, ["### 3. Premonitions, Properly So-called"]),
-    (376, 22, 1, ["#### (a) Premonitions Under Hypnotism"]),
-    (381, 15, 1, ["#### (b) Spiritist Premonitions"]),
-    (386, 27, 1, ["#### (c) Accidental Premonitions"]),
-    (387, 0, 2, ["##### (a) Premonitions of Sickness and Death Due to Natural Causes"]),
-    (391, 3, 1, ["##### (b) Premonitions of Accidental Death"]),
-    (396, 25, 1, ["##### (c) Premonitions of Sundry Events"]),
-    (415, 36, 1, ["### 4. Conclusion"]),
-    (419, 0, 2, ["# Book III: Objective Metapsychics", "## Chapter I: On Objective Metapsychics in General"]),
-    (421, 0, 2, ["## Chapter II: Movements of Objects—Telekinesis"]),
-    (421, 7, 1, ["### (a) Table-Movements"]),
-    (425, 35, 1, ["### (b) On Some Cases of Experimental Telekinesis"]),
-    (463, 20, 1, ["### (c) Of Noises and Raps"]),
-    (468, 17, 1, ["### (d) On Direct Writing"]),
-    (474, 0, 3, ["## Chapter III: Ectoplasms (Materializations)", "### (a) On Fraud in Ectoplasmic Experiments"]),
-    (512, 17, 1, ["### (b) Leading Ectoplasmic Experiments"]),
-    (566, 0, 2, ["## Chapter IV: Levitations"]),
-    (572, 0, 3, ["## Chapter V: Bilocations", "### (a) Objective Bilocations"]),
-    (579, 12, 1, ["### (b) Monitions of Approach"]),
-    (583, 0, 3, ["## Chapter VI: Hauntings", "### 1. On Hauntings in General"]),
-    (591, 22, 1, ["### 2. On the Hauntings of Houses (Subjective)"]),
-    (598, 18, 1, ["### 3. Telekinesis in Haunted Houses"]),
-    (611, 17, 1, ["### 4. Conclusions"]),
-    (615, 0, 1, ["# Book IV: Conclusion", "## I"]),
-    # the figures, each with its caption as printed (in capitals and small capitals here and there: set in roman); a
-    # figure waits for the end of the paragraph it stands in. Lines of the captions and the figures' own lettering go.
-    (115, 0, 4, ["{figure 1} Fig. 1.—Three experiments by Mr. Guthrie and Miss Edwards. The drawings on the right are "
-                 "the reproductions of Mr. Guthrie’s original designs on the left. Miss Edwards’s eyes were bandaged, but "
-                 "she was too far away to see anything even had this not been done."]),
-    (146, 2, 1, ["{figure 2} Fig. 2.—Rough sketch made from the description by Alice."]),
-    (146, 5, 0, ["{figure 3} Fig. 3.—The clock in Mr. C.’s house as sketched by P. Renouard."]),
-    (150, 17, 6, ["{figure 4-5} Figs. 4 and 5.—Representing the sketch of the frame containing the second (Fig. 5). "
-                  "Fig. 4 was placed in a thick sealed envelope. Alice saw Fig. 5, though this was not in the envelope, "
-                  "but was in the frame itself at M. Héricourt’s house. There were therefore two distinct phases in the "
-                  "cryptesthesia."]),
-    (151, 15, 2, ["{figure 6-7} Figs. 6 and 7.—Sketch by Ferrari (Fig. 6) and reproduction by Alice (Fig. 7)."]),
-    (152, 7, 4, ["{figure 8} Fig. 8.—Drawing (a bunch of grapes) placed in an opaque envelope, the contents of which I am "
-                 "ignorant of. Drawing made by Alice. She made five drawings in succession (which I do not give here, "
-                 "*brevitatis causa*), each approaching nearer the final result."]),
-    (153, 8, 2, ["{figure 9} Fig. 9.—Last drawing given by Alice for the bunch of grapes."]),
-    (188, 14, 3, ["{figure 10} Fig. 10.—Arrangements for experiment with a hidden alphabet. E. D. C. are at the tilting "
-                  "table with their backs to A. and B., who have the alphabet before them. The bell is so fixed as to ring "
-                  "if the table tilts."]),
-    (445, 0, 4, ["{figure 11} Figs. 11 and 11a.—Telekinesis by Stanislawa Tomczyk (After Ochorowicz). 1. Raising a pair "
-                 "of scissors. 2. Raising a box of matches. The negatives are so sharp that if there were a thread it "
-                 "would be visible."]),
-    (446, 8, 4, ["{figure 12} Fig. 12.—Telekinesis by Stanislawa Tomczyk (After Schrenck-Notzing). The rising of a ball. "
-                 "The fluidic thread, by enlarging (Fig. 13) becomes visible, starting from the nail and showing swellings "
-                 "in its path."]),
-    (447, 0, 1, ["{figure 13} Fig. 13.—Enlargement of Fig. 12."]),
-    (450, 5, 11, ["{figure 14-16} Figs. 14, 15, 16.—Diagrams to Explain the Theory of an Ectoplasmic Cantilever (After "
-                  "Crawford). The dotted lines indicate the cantilever. Miss Goligher is supposed to be sitting on the "
-                  "chair, which is upon the platform of a weighing machine. The extruded substance acts on the table at P, "
-                  "sometimes taking a purchase on the ground, as in Fig. 15, sometimes acting as a cantilever (Fig. 14). "
-                  "In Fig. 16, the ectoplasm is represented as it generally occurs, enlarged where it proceeds from the "
-                  "medium and where it acts on the table. It is invisible, though it has weight, gives a sensation on "
-                  "contact, and can make an imprint on plastic or coloured substances."]),
-    (453, 0, 9, ["{figure 17} Fig. 17.—Ectoplasm of Linda Gazzera (After Charles Richet and George de Fontenay). "
-                 "Experience of April 19, 1905. De Fontenay at the right, Argentine on the left. I was holding my right "
-                 "hand continuously without interruption. The hand which appeared high above behind the curtain was "
-                 "released by a fluidic thread from the head of Linda. One could see the nails and all the phalanges. "
-                 "Experienced at home in my library."]),
-    (514, 8, 2, ["{figure 18} Fig. 18.—Photograph of William Crookes and Katie King (Taken probably in 1872.)"]),
-    (522, 0, 2, ["{figure 19} Fig. 19.—Eusapia Paladino. Photograph taken by G. de Fontenay. Eusapia’s two hands were "
-                 "held by the experimenters, nevertheless two hands are visible over her head."]),
-    (524, 12, 7, ["{figure 20} Fig. 20.—Diagram of the cabinet at the Villa Carmen. A B, the curtains, opening at M, N. "
-                  "M, Marthe’s chair; N, that of Aischa. We were before the curtain. X, place of origin of the "
-                  "materialization that moved to O."]),
-    (527, 3, 4, ["{figure 21} Fig. 21.—Photograph of Bien Boa. Marthe is seen seated. Note the helmet covered with "
-                 "drapery, the height of the figure which is in front of Marthe, not apparently supported by lower limbs. "
-                 "Her stereoscopic photograph is much better than this one."]),
-    (532, 0, 7, ["{figure 22} Fig. 22.—Ectoplasm of Marthe-Eva (After Mme. Bisson and Schrenck-Notzing). Enlargement of "
-                 "the negative. On the right the head of Marthe, whose neck and chin are clearly visible. Fluidic extended "
-                 "matter that seems to proceed from her hair and neck hangs down like bonnet-ribbons. On the left the "
-                 "beginning of a materialized face, still imperfect and covered by a veil. The nostrils are barely found "
-                 "(experiment of December 30, 1911)."]),
-    (537, 0, 0, ["{figure 23} Fig. 23.—Ectoplasms of Marthe (after my drawings)."]),     # drawn over pp. 517–520
-    (540, 0, 2, []),                                                    # the drawings' numbers 16, 15
-    (544, 5, 38, []),               # the two columns of notes, set after the paragraph they interrupt (hand.md, 545)
-    (553, 5, 2, ["{figure 24} Fig. 24.—Materialization of M. Furtado, with a death’s-head (after Mme. "
-                 "Frondoni-Lacombe)."]),
-    (629, 8, 6, ["{figure 25} Fig. 25.—Comparison of the authentic signatures of the Syndic Chaumontet and the Curé "
-                 "Burnier with those written by Helen Smith. The top and bottom lines are from Helen’s hand. (After "
-                 "Flournoy, *loc. cit.*, p. 409.)"]),
-] + [(p, i, 1, [f"## {n}"]) for p, i, n in [
-    (616, 34, "II"), (617, 27, "III"), (618, 30, "IV"), (619, 28, "V"), (620, 9, "VI"), (621, 26, "VII"), (622, 5, "VIII"),
-    (624, 28, "IX"), (625, 21, "X"), (625, 34, "XI"), (634, 34, "XII"), (637, 4, "XIII"), (637, 10, "XIV"), (638, 13, "XV"),
-    (639, 4, "XVI"), (643, 23, "XVII"), (644, 6, "XVIII")]]
-# Passages set by hand from the scan (proofreading/hand.md): PDF page -> [(first line, line after the last)] replaced
-# (None: to the foot of the page; the same first line twice: inserted before it, replacing nothing)
-HAND_LINES = {106: [(11, 17)], 107: [(18, 34)], 108: [(0, 19), (44, 57)], 109: [(2, 15)], 110: [(4, 28)],
-              111: [(17, 33), (38, 54)], 112: [(4, 58)], 117: [(0, None)], 153: [(12, 26)], 210: [(18, 27)],
-              211: [(2, 16)], 214: [(7, 19)], 250: [(24, 39)], 251: [(17, 29)], 256: [(18, 27)],
-              278: [(28, 34), (36, 51)], 397: [(33, 41)], 545: [(2, 2)]}
-# Pages whose notes the space above them does not show: PDF page -> the beginning of the line the notes begin at.
-# Checked on the scan.
-NOTES_AT = {40: "ou la stigmatisée", 53: "William Crookes, 1896", 118: "who was right 7 times",
-            131: "work of Mrs. Mary Eddy"}
-# Note lines that look set in but carry on their paragraph (a wide space in the line): (page, the line's beginning)
-NOTE_RUN_ON = [(530, "Les dernières séances")]
-# Stanzas the readings run together (the space between them is not kept): (page, the first line's beginning)
-STANZA_BEFORE = [(94, "Fatalité, lion"), (95, "Je n’ai pas réussi"), (95, "Après moi vint"), (95, "Il vint dans ce grand"),
-                 (95, "Il se sauva"), (95, "Mais que ce soit"), (95, "Tu n’es dompté"), (96, "Rentre dans ton silence")]
-# Lines of verse set in further than the rest of their stanza: (page, the line's beginning)
-VERSE_SET_IN = [(95, "Et Crésus"), (96, "Mais que l’âme"), (96, "Crocheter l’immense"), (96, "Par dessus l’épaule")]
-# Verse set flush left, its turnovers set in: PDF page -> (first line, last line). Checked on the scan.
-VERSE_AT = {}
-# Body text set beside a figure, so in from the left edge: PDF page -> (first line, last line). Checked on the scan.
-BESIDE_FIGURE = {151: (5, 14)}
-# Lines that carry on their paragraph though the line above seems to end one, and lines that begin one though their
-# indent reads too small: (PDF page, start of the line). Each checked on the scan.
-CARRY_ON = [(35, "(1847-1872)")]
-NEW_PARAGRAPH = [(29, "4. Five hundred"), (41, "2. Knowledge"), (41, "3. Knowledge"), (41, "4. Knowledge"), (41, "5. Suspension")]
-# lines set in like verse that are prose: the turnovers of a numbered list's hanging indent, a line of narrative
-# between two poems: (page, the line's beginning)
-PROSE_LINES = [(29, "in Rome."), (29, "cupboard."), (29, "of 180 miles"), (35, "(1847-1872)"), (41, "not expressed;"),
-               (41, "ability to speak"), (96, "The Shadow of the Tomb")]
-GATHERING_MARK = re.compile(r"[A-ZА-Я]{1,2}\s?2?")
-MARK = r"(?:[*°®•†‡§¶‘]|\d{1,2})"     # ‘: a superior 1 the readings took for a quotation mark
-# note lines whose superior figure the readings took for a quotation mark or dropped: (page, as read) -> as printed
-NOTE_MARKS = {
-    (133, "“Les phénomènes"): "3Les phénomènes",
-    (200, "“Enquête"): "2Enquête",
-    (438, "“Those who wish"): "2Those who wish",
-    (475, "I will cite"): "1I will cite",
-    (562, "“I prefer"): "1I prefer",
-    (42, "Mémoire sur la découverte"): "1Mémoire sur la découverte",
-    (47, "According to J. Maxwell"): "1According to J. Maxwell",
-    (52, "J. Braid"): "1J. Braid",
-    (107, "10. Lodge"): "1O. Lodge",
-    (126, "* 1 cannot"): "1I cannot",
-    (126, "“L’extériorisation"): "2L’extériorisation",
-    (135, "H may be"): "1I may be",
-    (38, "“There appeared"): "3There appeared",
-    (49, "“Livre des esprits"): "2Livre des esprits",
-    (92, "“Mme. Noggerath"): "2Mme. Noggerath",
-    (129, "“M. Mangin"): "2M. Mangin",
-    (410, "“See also the references"): "2See also the references",
-    (499, "“Experiments on spiritualism"): "2Experiments on spiritualism",
-    (530, "“Grasset"): "3Grasset",
-    (559, "“A. S. P., November"): "2A. S. P., November",
-    (193, "XP. S. P. R."): "1P. S. P. R.",
-    (265, "According to the Latin"): "1According to the Latin",
-    (40, "I endeavoured"): "1I endeavoured",
-    (89, "I have just received"): "1I have just received",
-    (110, "“The bibliography"): "1The bibliography",
-    (124, "M. S. P., 1897"): "1A. S. P., 1897",
-    (149, "XI do not give"): "1I do not give",
-    (161, "“If the original"): "1If the original",
-    (182, "Von R. Tischner"): "1Von R. Tischner",
-    (196, "“Some recent scripts"): "1Some recent scripts",
-    (201, "“La suggestion mentale et l’action"): "1La suggestion mentale et l’action",
-    (248, "Important monographs"): "1Important monographs",
-    (281, "“C. Richet, Presidential"): "1C. Richet, Presidential",
-    (302, "It has been necessary to abridge"): "1It has been necessary to abridge",
-    (437, "I have not published"): "1I have not published",
-    (482, "XU occultisme"): "1L’occultisme",
-    (490, "I claim here"): "1I claim here",
-    (504, "“To judge"): "1To judge",
-    (512, "” When an experiment"): "1When an experiment",
-    (525, "I make a point"): "1I make a point",
-    (535, "xThese notes"): "1These notes",
-    (596, "“Although such"): "1Although such",
-    (643, "In order to make this"): "1In order to make this",
+    (9, 0, 1, ["# Preface"]),
+    (11, 0, 2, []),                                                     # running head: PREFACE vii
+    (11, 17, 3, ["{signature} S. Alexander.", "{signature} Manchester, *February* 1920."]),
+    (11, 20, 1, ["## Postscript (to Book II. chapter iii.)"]),
+    (21, 0, 0, ["# Introduction"]),
+    (55, 0, 2, ["# Book I: Space-Time", chapter("I", "Physical Space-Time")]),
+    # the five diagrams of pp. 51–55 (figures.py), unnumbered and without captions; the labels the readings made of them
+    (71, 23, 1, ["{figure 1}"]), (72, 24, 4, ["{figure 2}"]), (73, 15, 3, ["{figure 3}"]), (74, 20, 6, ["{figure 4}"]),
+    (75, 15, 3, ["{figure 5}"]),
+    (85, 0, 2, [chapter("II", "Perspectives and Sections of Physical Space-Time")]),
+    (113, 0, 2, [chapter("III", "Mental Space and Time")]),
+    (133, 0, 2, [chapter("IV", "Mental Space-Time")]),
+    (164, 0, 3, [chapter("V", "Mathematical Space and Time")]),         # and the first line read twice
+    (185, 0, 2, [chapter("VI", "Relations in Space and Time")]),
+    (203, 0, 2, ["# Book II: The Categories", chapter("I", "Nature of the Categories")]),
+    (214, 0, 2, [chapter("II", "Identity, Diversity, and Existence")]),
+    (228, 0, 2, [chapter("III", "Universal, Particular, and Individual")]),
+    (258, 0, 2, [chapter("IV", "Relation")]),
+    (282, 0, 2, [chapter("V", "Order")]),
+    (289, 0, 3, [chapter("VI", "Substance, Causality, Reciprocity"), "### A. Substance1"]),
+    (299, 0, 0, ["### B. Causality"]),
+    (320, 0, 1, ["### C. Reciprocity"]),
+    (325, 0, 2, [chapter("VII", "Quantity and Intensity")]),
+    (332, 0, 2, [chapter("VIII", "Whole and Parts; and Number")]),
+    (340, 0, 3, [chapter("IX", "Motion; and the Categories in General")]),   # and the first line read twice
+    (356, 0, 2, [chapter("X", "The One and the Many")]),
+    (367, 29, 2, []),                                                   # END OF VOL. I; the printer's imprint
+    (1023, 0, 3, ["# Book III: The Order and Problems of Empirical Existence", chapter("I", "The Clue to Quality"),
+                  "### A. Mind and its Neural Basis"]),
+    (1051, 0, 0, ["### B. The Apprehension of other Minds"]),
+    (1058, 0, 3, [chapter("II", "The Order of Empirical Qualities"), "### A. A Formula for Space-Time"]),
+    (1065, 0, 0, ["### B. The Order of Qualities"]),
+    (1094, 0, 2, [chapter("III", "The Empirical Problems")]),
+    (1101, 0, 3, [chapter("IV", "Mind and Knowing"), "### A. The Cognitive Relation"]),
+    (1127, 0, 0, ["### B. Mind and Body"]),
+    (1136, 0, 2, [chapter("V", "Mind and its Acts")]),
+    (1163, 0, 2, [chapter("VI", "The Ways of Apprehending Categories and Qualities")]),
+    (1198, 16, 2, ["## Supplementary Note: On Localisation"]),
+    (1203, 0, 2, [chapter("VII", "Appearances")]),
+    (1229, 0, 2, [chapter("VIII", "Illusion and Ideas")]),
+    (1253, 3, 2, ["## Supplementary Note: On the Possibility of Many Spaces or Times"]),
+    (1256, 0, 3, [chapter("IX", "Value"), "### A. Tertiary Qualities in General"]),
+    (1267, 0, 1, ["### B. Truth and Error"]),
+    (1292, 0, 1, []),                                                   # a pencil mark in the margin
+    (1293, 0, 1, ["### C. Goodness and Evil"]),
+    (1307, 0, 0, ["### D. Beauty and Ugliness"]),
+    (1317, 0, 1, ["### E. The Relations of the Tertiary Qualities"]),
+    (1322, 0, 0, ["### F. Value in General"]),
+    (1335, 0, 2, [chapter("X", "Freedom")]),
+    (1356, 17, 2, ["## Supplementary Note: Have all the Forms of Existence existed always?"]),
+    (1361, 0, 2, ["# Book IV: Deity", chapter("I", "Deity and God")]),
+    (1393, 0, 2, [chapter("II", "Deity and the Religious Sentiment")]),
+    (1422, 0, 2, [chapter("III", "Deity and Value")]),
+]
+# The first word of a chapter, set in capitals and small capitals (which the readings make of what they can), and the
+# large initial the readings took apart: (PDF page, as read) -> as printed, at the beginning of a line
+LINE_STARTS = {
+    (55, "I т is"): "It is", (85, "THe physical"): "The physical", (133, "Ler us"): "Let us",
+    (164, "PHYSICAL Space and"): "Physical Space and", (185, "Tuat was"): "That was", (258, "ALL existents"): "All existents",
+    (289, "ALL existents"): "All existents", (325, "THe category"): "The category", (340, "THe last in"): "The last in",
+    (1094, "Quatities are"): "Qualities are", (1356, "A DIFFICULTY remains"): "A difficulty remains",
+    (1393, "Tue metaphysical"): "The metaphysical", (1422, "RELIGION as"): "Religion as",
+    (112, "• Report"): "‘Report",                    # a note carried on, its opening quotation mark read as •
+    (1385, "• I may pause"): "I may pause",          # a speck before the line
 }
+HAND_LINES = {}
+NOTES_AT = {112: "‘Report", 1193: "knowledge as well"}
+NOTE_RUN_ON = []
+STANZA_BEFORE = []
+VERSE_SET_IN = []
+VERSE_AT = {}
+BESIDE_FIGURE = {}
+CARRY_ON = [(23, "“serious distress"), (1443, "(possessed by")]
+NEW_PARAGRAPH = []
+PROSE_LINES = []
+# the printer's marks at the foot of a page: the gathering's letter (B, 2C), with VOL. I or VOL. II on its first leaf;
+# a chapter's first page also has its page number there
+GATHERING_MARK = re.compile(r"(?:VOL[.,]\s*I{1,2}\b.{0,12}|[A-Z]{1,2}\s?2?|2\s?[A-Z]|\d{1,3}(?:\s+[A-Z])?)")
+MARK = r"(?:[*°®•†‡§¶]|\d{1,2})"
+# note lines whose superior figure the readings took for a quotation mark or dropped: (page, as read) -> as printed
+NOTE_MARKS = {(1396, "* Compare"): "2 Compare"}
+# The marginal notes (proofreading/margin-notes.md, by scripts/margin_notes.py, each checked against the Contents or on
+# the scan), each set at the line it begins beside
+MARGIN = ROOT / "proofreading" / "margin-notes.md"
+NOTE_OPEN, NOTE_CLOSE = "⟦", "⟧"
+# Notes whose line the boxes do not find (a line's box misplaced, or two printed lines read as one): (PDF page, the
+# note's beginning) -> the beginning of the line it stands beside. Each checked on the scan.
+MARGIN_AT = {
+    (196, "Mathematics deals"): "The same point may",
+    (253, "The ‘concrete’"): "A profounder reason",
+    (1381, "God as actual"): "We are now led",
+    (1422, "The approach to deity"): "Religion as a sentiment",
+}
+
+
+def margin_notes():
+    """{PDF page: [(top of the note in the hOCR's pixels, text)]}."""
+    out = {}
+    for line in MARGIN.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\| (\d+) \| \d+ \| (\d+) \| (.+) \|$", line)
+        if m:
+            out.setdefault(int(m.group(1)), []).append((int(m.group(2)), m.group(3)))
+    return out
+
+
 NOTE_START = re.compile(rf"^{MARK}(?:\s+(?=\S)|(?=[A-ZÀ-Ý“‘(”’]))")
 
 
-def geometry():
+def page_sizes():
+    """{PDF page: (width, height)} of the hOCR's pages."""
+    import reconcile
+    out = {}
+    for vol, path in reconcile.HOCR.items():
+        for n, page in enumerate(path.read_text(encoding="utf-8").split('<div class="ocr_page"')[1:]):
+            w, h = re.search(r"bbox \d+ \d+ (\d+) (\d+)", page).groups()
+            out[vol + n] = (int(w), int(h))
+    return out
+
+
+def unmerge(g, pages):
+    """The hOCR now and then boxes two or three lines as one, which hides a paragraph's indent and its short last
+    line: each such line takes the box of the line of Vision's reading most like it (Vision boxes every line), or
+    failing one, its share of the merged box."""
+    import difflib
+    import reconcile
+    sizes = None
+    byp = {}
+    for (p, i), x in g.items():
+        byp.setdefault(p, {})[i] = x
+    for p, d in byp.items():
+        ks = sorted(d)
+        runs, j = [], 0
+        while j < len(ks):
+            k = j
+            while k + 1 < len(ks) and ks[k + 1] == ks[k] + 1 and d[ks[k + 1]][:4] == d[ks[j]][:4]:
+                k += 1
+            if k > j:
+                runs.append(ks[j:k + 1])
+            j = k + 1
+        if not runs:
+            continue
+        sizes = sizes or page_sizes()
+        W, H = sizes[p]
+        rows = reconcile.vision_rows(p)
+        lines = pages[p].splitlines()
+        for run in runs:
+            x0, y0, x1, y1, size = d[run[0]]
+            for n, i in enumerate(run):
+                def like(r):
+                    return difflib.SequenceMatcher(None, lines[i], r[1]).ratio()
+                cands = [r for r in rows if y0 / H - 0.01 <= r[0][1] <= y1 / H + 0.01]
+                best = max(cands, key=like, default=None)
+                if best and like(best) > 0.7:
+                    b = best[0]
+                    g[p, i] = (round(b[0] * W), round(b[1] * H), round(b[2] * W), round(b[3] * H), size)
+                else:
+                    h = (y1 - y0) / len(run)
+                    g[p, i] = (x0, round(y0 + n * h), x1, round(y0 + (n + 1) * h), size)
+    return g
+
+
+def geometry(pages=None):
     g = {}
     with GEOMETRY.open(encoding="utf-8") as f:
         for r in csv.DictReader(f, delimiter="\t"):
             g[int(r["pdf"]), int(r["line"])] = (int(r["x0"]), int(r["y0"]), int(r["x1"]), int(r["y1"]), float(r["size"]))
-    return g
+    return unmerge(g, pages or text.load())
 
 
 def hand_pages():
@@ -392,10 +328,15 @@ def small_flags(rows, m, skip=()):
     return flags
 
 
+def box(x, l):
+    """A line's box, or None where the readings boxed a speck instead (far narrower than the line's letters)."""
+    return None if x and len(l.strip()) > 3 and x[2] - x[0] < 10 * len(l.strip()) else x
+
+
 def classify(p, lines, g, taken):
     """{line: (kind, text, geometry, indent, ends)} for a page's lines not in `taken` (headings and hand-set lines,
     laid out elsewhere); kinds: body, small, verse, note. The gathering mark at the page's foot is left out."""
-    rows = [(i, l, g.get((p, i))) for i, l in enumerate(lines) if i not in taken and l.strip()]
+    rows = [(i, l, box(g.get((p, i)), l)) for i, l in enumerate(lines) if i not in taken and l.strip()]
     while rows and (GATHERING_MARK.fullmatch(rows[-1][1].strip()) or len(rows[-1][1].strip()) <= 4):
         rows.pop()
     m = measure(p)
@@ -416,7 +357,10 @@ def classify(p, lines, g, taken):
     # smaller type and at least one beginning a note; lines above its first figure carry on a note from the page before
     before, _ = gaps(rows)
     smallish = [f or j in verse or (x is not None and x[4] < m['tie_size']) or NOTE_START.match(l) is not None
+                or (before[j] is not None and before[j] <= m['small'] + 3)     # a note's line read in the body's size
                 for j, (f, (_, l, x)) in enumerate(zip(flags, rows))]
+    if rows and rows[-1][2] and right - rows[-1][2][2] > SHORT and len(rows) > 1 and smallish[-2]:
+        smallish[-1] = True          # the last line of a note, short, whose box stands off from the line above
     notes_from = len(rows)
     for j in range(len(rows) - 1, -1, -1):
         if not smallish[j]:
@@ -427,6 +371,21 @@ def classify(p, lines, g, taken):
                 rows[j - 1][0] == rows[j][0] - 1 and not rows[j - 1][1].rstrip().endswith(":") and \
                 any(NOTE_START.match(rows[k][1]) for k in range(j + 1, len(rows))):     # (after a colon: a quotation)
             notes_from = j
+    if notes_from == len(rows):
+        # a note's line read in the body's size stops the search from the foot: take the first figure below a space
+        # whose lines below stand at the notes' pitch
+        for j, (i, l, x) in enumerate(rows):
+            if NOTE_START.match(l) and before[j] is not None and before[j] >= m['note_gap']:
+                inner = [b for b in before[j + 1:] if b is not None and b > 20]
+                if not inner or statistics.median(inner) <= 56:
+                    notes_from = j
+                    break
+    if notes_from == len(rows):
+        # a note carried on from the page before, with no figure: small type to the foot, below a wide space
+        for j in range(1, len(rows)):
+            if before[j] is not None and before[j] >= m['continued_gap'] and all(smallish[j:]) and flags[j]:
+                notes_from = j
+                break
     if p in NOTES_AT:
         notes_from = next(j for j, r in enumerate(rows) if r[1].lstrip().startswith(NOTES_AT[p]))
     for j in range(notes_from, len(rows)):
@@ -500,19 +459,7 @@ NOTE_LINE = "\u2028"    # a line break within a note (notes are one line each): 
 # Words broken at a line end that the dictionary does not know (Latin, German, names), checked on the scan: JOIN
 # are one word, KEEP are hyphenated. proofreading/hyphens.md lists every hyphen kept at a line end.
 JOIN = {
-    # names
-    "an-drade", "babbi-combe", "bel-size", "ber-saglieri", "bul-strode", "car-lotta", "cumber-landism", "dalma-cius",
-    "derry-gonnelly", "don-nell", "es-pérance", "four-nat", "gal-vani", "garo-falo", "kaigo-doroff", "les-singhall",
-    "lincoln-shire", "liv-onia", "mada-lene", "mar-cellinus", "marchan-don", "michel-angelo", "mont-fort", "méri-mée",
-    "ol-chowski", "korn-gold", "slàtes-borough", "vet-tellini", "west-minster",
-    # French, German, Italian, Latin
-    "emana-tionen", "gegen-wart", "heau-tontimoroumenos", "lebensmag-netismus", "lö-sung", "raris-simo", "res-picit",
-    "répub-lique", "saducis-mus", "spiritualis-tiche", "tisch-rücken", "uebers-innlichen", "alz-andosi",
-    "aufge-fangen", "consi-déré", "dist-inta", "divina-toriæ", "gere-bat", "in-adaequaten", "intel-lectus",
-    "mani-festar", "om-nino", "opé-rant", "pau-perem", "psi-chiatria", "scien-tifiche", "sugges-tione",
-    "théra-peutiques", "uti-liser",
-    # English the book prints whole elsewhere
-    "pre-tence", "super-normal",
+    "verschieden-heit", "anthropo-morphising", "idealisa-tion", "unrecon-cileable",
 }
 KEEP = set()
 KEPT = []
@@ -558,7 +505,7 @@ def split_notes(t):
 
 def main():
     pages = text.load()
-    g = geometry()
+    g = geometry(pages)
     words = unbroken_words(pages)
     hand = hand_pages()
     structure = {}
@@ -569,6 +516,8 @@ def main():
     ended = False   # the last body line ended a paragraph short of the right edge
 
     pending = []    # figures to set after the paragraph that runs on past them
+    notes = margin_notes()
+    placed = 0
 
     def flush():
         nonlocal cur
@@ -585,7 +534,7 @@ def main():
             continue
         out.append(f"\n<!-- Page {p} -->\n")
         lines = pages[p].splitlines()
-        for (q, read), printed in NOTE_MARKS.items():
+        for (q, read), printed in {**NOTE_MARKS, **LINE_STARTS}.items():
             if q == p:
                 hit = [j for j, l in enumerate(lines) if l.lstrip().startswith(read)]
                 if len(hit) != 1:
@@ -600,6 +549,20 @@ def main():
             taken.update(range(a, b))
             at.setdefault(a, []).append(f"{{hand {a}}}")
         rows = classify(p, lines, g, taken)
+        # each marginal note at the line of text it is set level with: the line whose top is nearest the note's
+        beside = {}
+        for top, t in notes.get(p, []):
+            text_rows = [i for i in rows if rows[i][0] != "note" and rows[i][2]]
+            i = min(text_rows, key=lambda i: abs(rows[i][2][1] - top))
+            # a note nearly always stands at a paragraph's first line: one within a line of its top is preferred
+            near = [j for j in text_rows if abs(rows[j][2][1] - top) <= 75 and rows[j][3] > INDENT]
+            if near and rows[i][3] <= INDENT:
+                i = min(near, key=lambda j: abs(rows[j][2][1] - top))
+            at_line = [w for (q, n), w in MARGIN_AT.items() if q == p and t.startswith(n)]
+            if at_line:
+                i = next(j for j in rows if rows[j][1].lstrip("+ ").startswith(at_line[0]))
+            beside.setdefault(i, []).append(t)
+        placed += sum(len(v) for v in beside.values())
         first_on_page = True
         for i in range(len(lines)):          # in printed order, so a heading falls where it stood
             figures = [b for b in at.get(i, []) if b.startswith("{figure")]
@@ -619,6 +582,13 @@ def main():
             if i not in rows:
                 continue
             kind, l, x, ind, ends = rows[i]
+            if i in beside:
+                mark = "".join(f"{NOTE_OPEN}{t}{NOTE_CLOSE}" for t in beside[i])
+                if cur and cur[1].endswith("-") and " " in l:   # a word broken at the line end stays whole
+                    w, rest = l.split(" ", 1)
+                    l = f"{w} {mark}{rest}"
+                else:
+                    l = mark + l
             if re.fullmatch(r"[*\s]+", l):
                 flush()
                 out.append("{break}")
@@ -683,7 +653,11 @@ def main():
     OUT.write_text("\n".join(out).lstrip() + "\n", encoding="utf-8")
     HYPHENS.write_text("# Hyphens kept at a line end\n\nBy scripts/layout.py: check each on the scan; a word to join goes in "
                        "JOIN.\n\n" + "".join(f"- {w}\n" for w in sorted(set(KEPT))), encoding="utf-8")
-    print(OUT.relative_to(ROOT), sum(1 for o in out if o and not o.startswith(("<!--", "\n"))), "blocks")
+    total = sum(len(v) for q, v in notes.items() if FIRST <= q <= LAST and q not in SKIP)
+    if placed != total:
+        sys.exit(f"{placed} of {total} marginal notes placed")
+    print(OUT.relative_to(ROOT), sum(1 for o in out if o and not o.startswith(("<!--", "\n"))), "blocks;", placed,
+          "marginal notes")
 
 
 if __name__ == "__main__":

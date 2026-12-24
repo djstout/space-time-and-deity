@@ -33,6 +33,9 @@ GAP = 70        # pixels between one line's foot and the next one's top that par
 # bottom ([] where what was read is not a note: a speck, a pencil mark, a letter of the text). Each is placed by
 # Vision's box for it. Line-end hyphens are resolved as the Contents resolves them.
 NOTES = {
+    1089: ['‘Minds’ of various levels differ in kind.'],
+    1203: ['Thing as synthesis of appearances. Problem III.'],
+    1432: ['Deity on the side of goodness.'],
     1181: ['Intensity of sensum intuited.'],
     29: ['Alternative courses.'],
     32: ['‘Enjoyed’ and ‘contemplated.’'],
@@ -257,6 +260,23 @@ def main():
         if not tops:
             sys.exit(f"PDF {p}: {len(texts)} notes settled, but {len(tops)} found by Vision and the vote")
         notes[p] = [(y, y, t) for y, t in zip(tops, texts)]
+    # the vote's boxes for the margin are now and then wrong (a note's box taken from another line): each note is
+    # placed by the box of Vision's line most like it, where there is one
+    for p in notes:
+        if p in NOTES:
+            continue
+        groups = vision_tops(p)
+        start, placed = 0, []
+        for y0, y1, t in notes[p]:
+            k = max(range(start, len(groups)), default=None,
+                    key=lambda k: difflib.SequenceMatcher(None, letters(t), letters(groups[k][1])).ratio())
+            if k is not None and len(letters(t)) >= 2 and \
+                    difflib.SequenceMatcher(None, letters(t), letters(groups[k][1])).ratio() >= 0.6:
+                placed.append((groups[k][0], y1, t))
+                start = k + 1
+            else:
+                placed.append((y0, y1, t))
+        notes[p] = placed
     cont = {b: c.split() for b, c in contents().items()}
     rows, review = [], []
     for p in sorted(notes):

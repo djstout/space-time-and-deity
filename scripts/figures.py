@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Cut the figures from the scan: artwork/figure-ID.jpg, each without its printed caption (the edition sets its own),
-as baseline RGB JPEG (Kindle readers want baseline). A drawing has its paper whitened and its lines darkened; a
-photograph keeps its greys. A figure printed sideways is turned upright; two figures beside one caption (4 and 5,
-6 and 7) are set side by side as printed; Fig. 23, drawn over four pages, is four images (23a-d).
+"""Cut the figures from the scan: artwork/figure-ID.jpg, as baseline RGB JPEG (Kindle readers want baseline). The
+book's figures are the five diagrams of Book I, chapter i (pp. 51–55), points and instants on lines, unnumbered and
+without captions; the edition numbers them for its own use only. A drawing has its paper whitened and its lines
+darkened.
 
     python3 scripts/figures.py
 """
@@ -20,30 +20,11 @@ LONGEST = 1800          # pixels on the longer side, at most
 # figure -> (kind, [(PDF page, box in the scan's pixels), ...], quarter turns clockwise, boxes to whiten), each box
 # checked on the page; a box is trimmed to its ink
 FIGURES = {
-    "1": ("line", [(115, (50, 140, 2240, 3334))], 0, []),
-    "2": ("line", [(146, (680, 530, 1930, 2020))], 0, []),
-    "3": ("line", [(146, (600, 2330, 2010, 3310))], 0, []),
-    "4-5": ("line", [(150, (280, 1770, 1070, 2770)), (150, (1310, 730, 2370, 2770))], 0, []),
-    "6-7": ("line", [(151, (40, 730, 1260, 2690)), (151, (1290, 1630, 2310, 2690))], 0, []),
-    "8": ("line", [(152, (440, 890, 1910, 2295))], 0, []),
-    "9": ("line", [(153, (180, 1070, 2120, 2245))], 0, []),
-    "10": ("photo", [(188, (830, 1550, 1800, 2295))], 0, []),
-    "11": ("photo", [(445, (140, 100, 2055, 3585))], 1, []),
-    "12": ("photo", [(446, (205, 1005, 2230, 2595))], 0, []),
-    "13": ("photo", [(447, (0, 230, 2430, 3630))], 1, []),
-    "14-16": ("line", [(450, (390, 710, 2170, 2730))], 0, []),
-    "17": ("photo", [(453, (140, 70, 2480, 3120))], 0, []),
-    "18": ("photo", [(514, (730, 1105, 1880, 2695))], 0, []),
-    "19": ("photo", [(522, (75, 370, 2290, 3460))], 1, []),
-    "20": ("line", [(524, (760, 1460, 1750, 1900))], 0, []),
-    "21": ("photo", [(527, (355, 740, 1980, 3055))], 0, []),
-    "22": ("photo", [(532, (130, 130, 2495, 3395))], 0, []),
-    "23a": ("line", [(537, (25, 240, 2460, 3710))], 1, [(537, (2190, 1340, 2370, 2860))]),
-    "23b": ("line", [(538, (90, 270, 2440, 3305))], 0, []),
-    "23c": ("line", [(539, (160, 290, 2290, 3270))], 0, []),
-    "23d": ("line", [(540, (470, 290, 2240, 3335))], 1, []),
-    "24": ("photo", [(553, (475, 930, 1890, 2780))], 0, []),
-    "25": ("line", [(629, (390, 1050, 1910, 2510))], 0, []),
+    "1": ("line", [(71, (164, 1660, 1557, 1768))], 0, []),
+    "2": ("line", [(72, (291, 1705, 1686, 2011))], 0, []),
+    "3": ("line", [(73, (157, 1237, 1550, 1508))], 0, []),
+    "4": ("line", [(74, (313, 1529, 1714, 1884))], 0, []),
+    "5": ("line", [(75, (155, 1217, 1549, 1500))], 0, []),
 }
 
 
@@ -85,7 +66,7 @@ def main():
             im = im.rotate(-90 * turns, expand=True)
         if kind == "line":
             im = ImageOps.autocontrast(im, cutoff=(2, 8))
-            im = im.point(lambda v: 255 if v > 200 else int(v * 0.85))
+            im = im.point(lambda v: 255 if v > 215 else int(v * 0.85))
         else:       # the halftone's screen softened, so that it neither beats when shrunk nor swells the file
             im = ImageOps.autocontrast(im.filter(ImageFilter.GaussianBlur(1.2)), cutoff=(0.5, 0.5))
         if max(im.size) > LONGEST:
