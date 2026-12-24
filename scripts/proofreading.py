@@ -73,4 +73,7 @@ PROOFREADING = [
     # misprints
     (1436, "the part of, a mind", "the part of a mind"),        # a stray comma
     (1314, "an object is beautful is not", "an object is beautiful is not"),
+    (1055, "Bk. Tot: 258 1, ‘(p. 128, ed. 1727:", "Bk. II. pt. 2, § 1, p. 128, ed. 1727:"),
+    (1144, "article, • Über Gefühlsempfindungen ‘(Ztft.", "article, ‘Über Gefühlsempfindungen’ (Ztft."),
+    (1408, "experience. ‘They appeal", "experience. They appeal"),
 ]

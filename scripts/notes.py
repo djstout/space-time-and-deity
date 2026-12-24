@@ -28,64 +28,153 @@ PUNCT_SYMBOL = r"[!?]"     # a figure read as ! or ?: only after a stop or a clo
 # where the mark stands)], one for each note on the page, in order. The readings often take a superior figure for a
 # closing quotation mark, or drop it.
 MARKS = {
-    # superior figures the readings dropped, or took for a quotation mark, an apostrophe or other letters: as on the scan
-    33: [("alphabet. 1 If", "alphabet.⟨⟩ If")],
-    35: [("scientific interest.", "scientific interest.⟨⟩")],
-    41: [("Stage1", "Stage⟨⟩"), ("allied to it. 2", "allied to it.⟨⟩")],
-    42: [("disease. 1", "disease.⟨⟩"), ("1833. 2", "1833.⟨⟩")],
-    43: [("Kerner, ‘phys", "Kerner,⟨⟩ phys")],
-    44: [("Pigéaire ‘and", "Pigéaire⟨⟩ and"), ("published.?", "published.⟨⟩")],
-    49: [("Flint, 1", "Flint,⟨⟩"), ("Kardec.?", "Kardec.⟨⟩")],
-    54: [("Paladino ‘has", "Paladino⟨⟩ has")],
-    71: [("drawing-room.”\nThe", "drawing-room.⟨⟩\nThe")],
-    89: [("mysterious. ‘", "mysterious.⟨⟩")],
-    97: [("XI. 1 All", "XI.⟨⟩ All")],
-    99: [("source. 1", "source.⟨⟩"), ("Sanscrit. 2", "Sanscrit.⟨⟩"), ("Menephtah.", "Menephtah.⟨⟩")],
-    107: [("mention. 1", "mention.⟨⟩"), ("536). 2", "536).⟨⟩")],
-    109: [("indicated 7. 1", "indicated 7.⟨⟩")],
-    114: [("experiments. 1", "experiments.⟨⟩"), ("Lombroso. 2", "Lombroso.⟨⟩")],
-    133: [("hallucinated. 1", "hallucinated.⟨⟩"), ("Comar? and", "Comar⟨⟩ and"), ("upon it. 3", "upon it.⟨⟩")],
-    163: [("cryptesthesia. 1 He", "cryptesthesia.⟨⟩ He")],
-    182: [("Munich. 1", "Munich.⟨⟩")],
-    185: [("Stephen! 1 Oh", "Stephen!⟨⟩ Oh")],
-    200: [("Mrs. Piper1 and", "Mrs. Piper⟨⟩ and"), ("M. Phaneg?", "M. Phaneg⟨⟩")],
-    205: [("matter. 1", "matter.⟨⟩"), ("Pététin? (", "Pététin⟨⟩ (")],
-    207: [("Boirac ‘has", "Boirac⟨⟩ has")],
-    212: [("Tischener1", "Tischener⟨⟩"), ("Mehlen) 2", "Mehlen)⟨⟩")],
-    213: [("Wasielewskił", "Wasielewski⟨⟩")],
-    216: [("cryptesthesia. 1\nOth", "cryptesthesia.⟨⟩\nOth"), ("Weinberg. 2", "Weinberg.⟨⟩"), ("Reese? must", "Reese⟨⟩ must")],
-    233: [("author, ‘who", "author,⟨⟩ who")],
-    237: [("Pantomnesia1", "Pantomnesia⟨⟩")],
-    243: [("from it? 1", "from it?⟨⟩")],
-    248: [("divining-rod ‘is", "divining-rod⟨⟩ is")],
-    251: [("here. 1\nTo", "here.⟨⟩\nTo")],
-    265: [("Monitions1", "Monitions⟨⟩")],
-    309: [("told us. “1", "told us.”⟨⟩")],
-    388: [("unexpectedly. 1", "unexpectedly.⟨⟩"), ("dream. 2", "dream.⟨⟩")],
-    397: [("451 votes. 1", "451 votes.⟨⟩")],
-    410: [("narrow escape. 1", "narrow escape.⟨⟩"), ("vague to count. 2", "vague to count.⟨⟩")],
-    438: [("floor. 1", "floor.⟨⟩"), ("succession.?", "succession.⟨⟩")],
-    443: [("thread. “1", "thread.”⟨⟩")],
-    467: [("rapping’ whic", "rapping⟨⟩ whic")],
-    475: [("nerve’ to", "nerve⟨⟩ to"), ("mediums. “\n", "mediums.⟨⟩\n")],
-    476: [("doll. ‘", "doll.⟨⟩")],
-    477: [("Maxwell ‘cite", "Maxwell⟨⟩ cite")],
-    490: [("no trap-door. 1", "no trap-door.⟨⟩"), ("metapsychics? 2", "metapsychics?⟨⟩")],
-    500: [("bright, ‘appe", "bright,⟨⟩ appe")],
-    502: [("piano. “1", "piano.”⟨⟩")],
-    505: [("book ‘of", "book⟨⟩ of")],
-    513: [("cloud.”\n” I", "cloud.⟨⟩\n“I"), ("grasp. 2", "grasp.⟨⟩")],
-    523: [("moulds. 1", "moulds.⟨⟩"), ("test conditions, and", "test conditions;⟨⟩ and"), ("hands, 3", "hands,⟨⟩"),
-          ("data. *", "data.⟨⟩"), ("experiments5", "experiments⟨⟩")],
-    535: [("notes of 1906. 1", "notes of 1906.⟨⟩")],
-    546: [("hands.\nThe p", "hands.⟨⟩\nThe p"), ("veiled. ®", "veiled.⟨⟩")],
-    555: [("experiences. 1", "experiences.⟨⟩"), ("225-230). »", "225-230).⟨⟩")],
-    562: [("omissions. 1", "omissions.⟨⟩"), ("1867). 2", "1867).⟨⟩")],
-    566: [("Divine ‘(tra", "Divine⟨⟩ (tra")],
-    583: [("opinion. “\n", "opinion.⟨⟩\n")],
-    591: [("ecclesiastic ‘went", "ecclesiastic⟨⟩ went")],
-    592: [("Morton, ‘a me", "Morton,⟨⟩ a me")],
+    23: [('hence.” “!', 'hence.”⟨⟩')],
+    31: [('aware’;', 'aware⟨⟩;')],
+    36: [('ere the object is physical.', 'ere the object is physical.⟨⟩')],
+    42: [('ts, located in my body.', 'ts, located in my body.⟨⟩')],
+    63: [('matter to a later page.!', 'matter to a later page.⟨⟩')],
+    80: [('M. Langevin,', 'M. Langevin,⟨⟩')],
+    98: [('upposed perfectly simple.', 'upposed perfectly simple.⟨⟩')],
+    99: [('point-instants.', 'point-instants.⟨⟩')],
+    114: [('attention.’ The', 'attention.⟨⟩ The')],
+    120: [('later part of our inquiry.!', 'later part of our inquiry.⟨⟩')],
+    125: [('e in a well-known passage.', 'e in a well-known passage.⟨⟩')],
+    128: [('s in the cerebral cortex.', 's in the cerebral cortex.⟨⟩')],
+    138: [('directed backwards.', 'directed backwards.⟨⟩')],
+    139: [('life. “1', 'life.”⟨⟩')],
+    143: [(' beginning of our scale. 1', ' beginning of our scale.⟨⟩'), ('uration is vastly smaller?', 'uration is vastly smaller?⟨⟩')],
+    167: [('recently by Mr. Russell.', 'recently by Mr. Russell.⟨⟩'), ('sure to a growing bulk.', 'sure to a growing bulk.⟨⟩')],
+    178: [(' laws to sensible material.', ' laws to sensible material.⟨⟩')],
+    184: [('both physical and mental.', 'both physical and mental.⟨⟩')],
+    190: [('operations. 1', 'operations.⟨⟩'), ('geometry.” *', 'geometry.”⟨⟩'), ('what relations are.', 'what relations are.⟨⟩')],
+    191: [(' in an article in Scientia.', ' in an article in Scientia.⟨⟩')],
+    193: [('form,', 'form,⟨⟩')],
+    196: [('nal aspect; so is relation.', 'nal aspect; so is relation.⟨⟩')],
+    197: [('propositions.', 'propositions.⟨⟩')],
+    200: [('of Minkowski’s Space-Time,', 'of Minkowski’s Space-Time,⟨⟩')],
+    211: [('is this, “', 'is this,⟨⟩'), ('less full? and', 'less full⟨⟩ and')],
+    221: [('or the like.', 'or the like.⟨⟩'), ('recent writer? propo', 'recent writer⟨⟩ propo')],
+    226: [(' has been pointed out', ' has been pointed out⟨⟩')],
+    229: [('‘curvature’ ‘of Space', '‘curvature’⟨⟩ of Space')],
+    240: [('element a varies.', 'element a varies.⟨⟩'), ('another context.?', 'another context.⟨⟩'), ('by Plato himself.', 'by Plato himself.⟨⟩')],
+    242: [('eries but outside it. 1', 'eries but outside it.⟨⟩')],
+    247: [('does not find. “', 'does not find.⟨⟩')],
+    255: [('these two notions intermixed.', 'these two notions intermixed.⟨⟩')],
+    256: [('existence.', 'existence.⟨⟩')],
+    259: [(' from “saltatory” ones.', ' from “saltatory” ones.⟨⟩')],
+    261: [(' distance between them.', ' distance between them.⟨⟩')],
+    267: [('like James,’', 'like James,⟨⟩'), ('conceptual identity?', 'conceptual identity⟨⟩')],
+    284: [('adequately...', 'adequately.⟨⟩')],
+    285: [('the one quality!', 'the one quality.⟨⟩')],
+    289: [('### A. Substance1', '### A. Substance⟨⟩'), ('Space-Time 2)', 'Space-Time⟨⟩)')],
+    294: [('of things.', 'of things.⟨⟩')],
+    307: [('earlier chapter ‘of', 'earlier chapter⟨⟩ of')],
+    310: [('akin to spirit,', 'akin to spirit,⟨⟩')],
+    313: [('bodies,” says Mr. Russell,', 'bodies,” says Mr. Russell,⟨⟩')],
+    315: [('certain order.', 'certain order.⟨⟩')],
+    316: [('geometrical ones. “', 'geometrical ones.⟨⟩')],
+    317: [('nticipate a later chapter,', 'nticipate a later chapter,⟨⟩')],
+    323: [('C. S. Myers ‘that', 'C. S. Myers⟨⟩ that')],
+    328: [(' this constitutes measurement.', ' this constitutes measurement.⟨⟩'), ('r than one of the third.?', 'r than one of the third.⟨⟩')],
+    336: [('1, itself It', '1, itself.⟨⟩ It'), ('a square. 2', 'a square.⟨⟩')],
+    344: [('dyad.', 'dyad.⟨⟩')],
+    365: [('ping of empirical universals.', 'ping of empirical universals.⟨⟩')],
+    366: [('relative reality!', 'relative reality⟨⟩')],
+    1026: [('s physiologically correct,', 's physiologically correct,⟨⟩')],
+    1030: [('out ‘) that', 'out⟨⟩) that')],
+    1039: [('flicker.’” 1', 'flicker.’⟨⟩'), ('unity of mind.” 2', 'unity of mind.”⟨⟩'), ('two eyes.', 'two eyes.⟨⟩')],
+    1043: [('pretation of that word,', 'pretation of that word,⟨⟩')],
+    1045: [('int, to resume it later.', 'int, to resume it later.⟨⟩')],
+    1048: [('of an unconscious mind. ‘', 'of an unconscious mind.⟨⟩')],
+    1050: [('age of Dr. Morton Prince,', 'age of Dr. Morton Prince,⟨⟩')],
+    1052: [('revealed to us as such?!', 'revealed to us as such?⟨⟩')],
+    1055: [('other party.)', 'other party.⟨⟩'), ('most respects alike. But', 'most respects alike.⟨⟩ But')],
+    1058: [('of mind ‘to', 'of mind⟨⟩ to')],
+    1063: [('problem.', 'problem.⟨⟩'), ('body as momentary mind,?', 'body as momentary mind,⟨⟩')],
+    1064: [(' on which mind is found.', ' on which mind is found.⟨⟩')],
+    1066: [('Lloyd Morgan,', 'Lloyd Morgan,⟨⟩'), ('examples.?', 'examples.⟨⟩')],
+    1067: [('re breaks up into finites,', 're breaks up into finites,⟨⟩')],
+    1069: [('recall, ‘is', 'recall,⟨⟩ is'), ('continuous” with', 'continuous⟨⟩ with')],
+    1071: [('occur.”’', 'occur.”⟨⟩'), ('no vacuum.?', 'no vacuum.⟨⟩'), ('Space’ 3', 'Space’⟨⟩')],
+    1074: [('rroundings of the system,’', 'rroundings of the system,⟨⟩'), ('of electrons??', 'of electrons?⟨⟩')],
+    1076: [('media proceed.', 'media proceed.⟨⟩')],
+    1078: [('elongs to a later stage, ‘', 'elongs to a later stage,⟨⟩')],
+    1080: [('manifestations. ‘Or', 'manifestations.⟨⟩ Or'), ('so effectively.’', 'so effectively.⟨⟩')],
+    1085: [('summary ‘)', 'summary⟨⟩)')],
+    1086: [('mechanical. ‘', 'mechanical.⟨⟩')],
+    1092: [('perfection ‘or', 'perfection⟨⟩ or')],
+    1098: [('not all ‘of', 'not all⟨⟩ of')],
+    1103: [('ere is, as before explained,', 'ere is, as before explained,⟨⟩')],
+    1105: [('temporal world. ‘', 'temporal world.⟨⟩'), ('and error.?', 'and error.⟨⟩')],
+    1109: [(' has already been discussed.', ' has already been discussed.⟨⟩')],
+    1116: [('Mr. Stout,', 'Mr. Stout,⟨⟩'), ('lars or even of a sensation.?', 'lars or even of a sensation.⟨⟩')],
+    1125: [('subsequent chapter. ‘', 'subsequent chapter.⟨⟩')],
+    1129: [('already in the Introduction,', 'already in the Introduction,⟨⟩')],
+    1132: [('ot that I see the colour.', 'ot that I see the colour.⟨⟩')],
+    1134: [('suggests ‘that', 'suggests⟨⟩ that'), ('light?', 'light.⟨⟩')],
+    1138: [('feeling’)', 'feeling⟨⟩)'), ('Mr. Ward 2', 'Mr. Ward⟨⟩')],
+    1139: [('mpulsive conation itself,', 'mpulsive conation itself,⟨⟩')],
+    1142: [(' have occasion to return.’', ' have occasion to return.⟨⟩'), ('now only refer. “', 'now only refer.⟨⟩'), ('element of cognition.', 'element of cognition.⟨⟩')],
+    1144: [('of it. 1 Thus', 'of it.⟨⟩ Thus'), ('pleasure-localities? (which', 'pleasure-localities⟨⟩ (which')],
+    1146: [('ter of non-mental things.', 'ter of non-mental things.⟨⟩')],
+    1152: [('unaltered. ‘Psychologically', 'unaltered.⟨⟩ Psychologically'), ('of sensing.’', 'of sensing.⟨⟩')],
+    1162: [('of imagination or reproduction.', 'of imagination or reproduction.⟨⟩')],
+    1175: [('Introduction ‘we', 'Introduction⟨⟩ we')],
+    1182: [('sensing.', 'sensing.⟨⟩')],
+    1183: [(' and not with its quality.', ' and not with its quality.⟨⟩')],
+    1184: [(' but only that of consciousness.', ' but only that of consciousness.⟨⟩')],
+    1185: [('lly enables us to do. ‘', 'lly enables us to do.⟨⟩')],
+    1187: [('ensity as well as quality.', 'ensity as well as quality.⟨⟩'), ('nothing more.', 'nothing more.⟨⟩')],
+    1188: [('of the subject. But', 'of the subject.⟨⟩ But')],
+    1192: [('possible to state.', 'possible to state.⟨⟩')],
+    1199: [('the last of these researches,', 'the last of these researches,⟨⟩')],
+    1208: [('at different points,', 'at different points,⟨⟩')],
+    1211: [('these matters,', 'these matters,⟨⟩')],
+    1217: [('would be no such appearance. }', 'would be no such appearance.⟨⟩')],
+    1218: [('displaced. ‘A baby', 'displaced.⟨⟩ A baby'), ('other.”', 'other.⟨⟩')],
+    1237: [(' object and not a judgment.', ' object and not a judgment.⟨⟩')],
+    1243: [('belief.', 'belief.⟨⟩')],
+    1244: [('thus, Mr. Bradley thinks,', 'thus, Mr. Bradley thinks,⟨⟩'), ('ils are left to a note?', 'ils are left to a note?⟨⟩')],
+    1246: [('in love.', 'in love.⟨⟩')],
+    1254: [('reverse order!', 'reverse order⟨⟩')],
+    1257: [('values ‘)', 'values⟨⟩)'), ('others false,’', 'others false,⟨⟩')],
+    1261: [('ness and beauty. ‘', 'ness and beauty.⟨⟩')],
+    1268: [('whole Reality.', 'whole Reality.⟨⟩'), ('or object judged.?', 'or object judged.⟨⟩')],
+    1282: [('Mr. Stout ‘has', 'Mr. Stout⟨⟩ has')],
+    1285: [(' in more intimate connection.', ' in more intimate connection.⟨⟩')],
+    1292: [('ted in an earlier passage,', 'ted in an earlier passage,⟨⟩')],
+    1293: [(' their difference follow.', ' their difference follow.⟨⟩')],
+    1305: [('pletely virtuous,', 'pletely virtuous,⟨⟩')],
+    1312: [('ciating mind itself?', 'ciating mind itself?⟨⟩')],
+    1326: [('the ground of the smell.', 'the ground of the smell.⟨⟩')],
+    1331: [('as been mentioned before', 'as been mentioned before⟨⟩')],
+    1336: [('analysed before.', 'analysed before.⟨⟩')],
+    1338: [('pointed out, ‘the', 'pointed out,⟨⟩ the'), ('outcome of it,’ confirm', 'outcome of it,⟨⟩ confirm')],
+    1341: [('the « Society of the Free and Easy “1-a title', 'the “Society of the Free and Easy”⟨⟩—a title')],
+    1362: [('worshipful.', 'worshipful.⟨⟩')],
+    1363: [('ly limited use of analogy.', 'ly limited use of analogy.⟨⟩')],
+    1364: [('“the hierarchy of ministration” 1', '“the hierarchy of ministration”⟨⟩'), ('its own material?', 'its own material?⟨⟩')],
+    1370: [('a note?)', 'a note⟨⟩)'), ('infinite God; 2', 'infinite God;⟨⟩')],
+    1372: [('the nation.)', 'the nation.⟨⟩')],
+    1377: [('d, to slake God’s thirst. 2', 'd, to slake God’s thirst.⟨⟩')],
+    1380: [('on is open to our powers.', 'on is open to our powers.⟨⟩')],
+    1386: [('stitution and its deity.', 'stitution and its deity.⟨⟩')],
+    1393: [('depression at its misfortunes. +', 'depression at its misfortunes.⟨⟩')],
+    1394: [('peculiar flavour.', 'peculiar flavour.⟨⟩')],
+    1400: [('hrough the social emotion,', 'hrough the social emotion,⟨⟩')],
+    1408: [('with either of them.’', 'with either of them.⟨⟩')],
+    1409: [(' the system is so indefinite. ‘', ' the system is so indefinite.⟨⟩')],
+    1421: [('single item. “', 'single item.⟨⟩')],
+    1423: [('condition of the atmosphere,', 'condition of the atmosphere,⟨⟩'), ('ve taken place in Messina.?', 've taken place in Messina.⟨⟩'), ('ment is first evoked.', 'ment is first evoked.⟨⟩')],
+    1425: [('at allt. We', 'at all.⟨⟩ We'), ('are quoted,?', 'are quoted,⟨⟩')],
+    1426: [('that admirable work. 1. According', 'that admirable work.⟨⟩ According'), ('call religion.” 2', 'call religion.”⟨⟩'), ('not to be moral,’’ *', 'not to be moral,”⟨⟩'), ('be religious.” 4', 'be religious.”⟨⟩'), ('to be hungry. s', 'to be hungry.⟨⟩')],
+    1439: [(' is not undone by reformation.!', ' is not undone by reformation.⟨⟩')],
+    1442: [('only accept.', 'only accept.⟨⟩')],
+    1445: [('There is an old question', 'There is an old question⟨⟩')],
+    1446: [(' to assuage God’s suffering.', ' to assuage God’s suffering.⟨⟩')],
 }
+# A note on a note: PDF page -> (text in the note before, with ⟨⟩ where the last note's mark stands).
+NOTE_IN_NOTE = {1192: ("remembering emotions, 1 but", "remembering emotions,⟨⟩ but")}
 
 
 def candidates(body, numbers):
@@ -111,6 +200,30 @@ def candidates(body, numbers):
     return found
 
 
+def stray_quotes(body):
+    """(start, end) of each closing quotation mark with no opening one before it on the page: the readings often take
+    a superior figure for one ("justification.’ Difficult"). An apostrophe within or ending a word is not one."""
+    out, open_ = [], {"’": 0, "”": 0}
+    for m in re.finditer(r"[‘“’”]", body):
+        c = m.group(0)
+        if c in "‘“":
+            if c == "‘" and m.start() and body[m.start() - 1].isalpha():
+                continue
+            open_["’" if c == "‘" else "”"] += 1
+            continue
+        if c == "’" and m.end() < len(body) and body[m.end()].isalpha():
+            continue                                    # don’t, Bergson’s
+        if c == "’" and re.search(r"(?:s|in)$", body[max(0, m.start() - 3):m.start()]) and \
+                re.match(r" [a-z]", body[m.end():m.end() + 2]) and not open_["’"]:
+            pass                                        # a plural possessive (the senses’ data) is also stray
+        if open_[c]:
+            open_[c] -= 1
+            continue
+        if m.start() and re.match(r"[\w.,;:)]", body[m.start() - 1]) and re.match(r"\s|$", body[m.end():m.end() + 1]):
+            out.append((m.start(), m.end()))
+    return out
+
+
 def printed_style(s):
     """As the book sets them: ellipses spaced (". . .", after a sentence ". . . .")."""
     s = re.sub(r"(?<=\w)\.\.\.\.", ". . . .", s)
@@ -123,7 +236,7 @@ def printed_style(s):
 def main():
     lines = TEXT.read_text(encoding="utf-8").split("\n")
     # pass 1: number the notes
-    seq, on_page, chapter, page = 0, 0, "Foreword", None
+    seq, on_page, chapter, page = 0, 0, "Preface", None
     notes = {}        # line index -> (page, number, chapter, text)
     report = []
     last = None       # the line index of the last note, which a "[+]" line carries on
@@ -136,6 +249,8 @@ def main():
         elif l.startswith("[+] "):
             if last is None:
                 sys.exit(f"page {page}: a note carried on with no note before it")
+            if notes[last][0] in NOTE_IN_NOTE:      # the note on a note is whole; the note it belongs to carries on
+                last = sorted(notes)[-2]
             p0, n0, ch0, b0 = notes[last]
             notes[last] = (p0, n0, ch0, (b0[:-1] + l[4:]) if b0.endswith("-") else b0 + " " + l[4:])
             lines[i] = None
@@ -144,7 +259,7 @@ def main():
             on_page += 1
             mark, body = re.match(r"\[([^\]]*)\] (.*)", l).groups()
             body = re.sub(rf"^(?:{SYMBOL}\s?)+", "", body)   # a mark read twice ("1 ° Cf.")
-            if mark.isdigit() and int(mark) != on_page:
+            if mark.isdigit() and int(mark) != on_page and not (page in NOTE_IN_NOTE and int(mark) == 1):
                 report.append(f"| {page} | {chapter} | note {on_page} on the page | figure read as {mark} |")
             notes[i] = (page, seq, chapter, body)
             last = i
@@ -152,7 +267,7 @@ def main():
     by_page = {}
     for i, (p, n, ch, _) in notes.items():
         by_page.setdefault(p, []).append(n)
-    out, page, cur_chapter = [], None, "Foreword"
+    out, page, cur_chapter = [], None, "Preface"
     unmatched = 0
     page_lines = []
 
@@ -161,6 +276,14 @@ def main():
         if page is None:
             return
         nums = by_page.get(page, [])
+        inner = None
+        if page in NOTE_IN_NOTE:
+            inner, nums = nums[-1], nums[:-1]
+            old, new = NOTE_IN_NOTE[page]
+            k = next(k for k, l in enumerate(page_lines) if l.startswith(f"[^{nums[-1]}]: "))
+            if page_lines[k].count(old) != 1:
+                sys.exit(f"NOTE_IN_NOTE[{page}]: {old!r} not in note {nums[-1]}")
+            page_lines[k] = page_lines[k].replace(old, new.replace("⟨⟩", f"[^{inner}]"))
         # a mark settled in MARKS may stand in a heading (Appendix X's title)
         body_idx = [j for j, l in enumerate(page_lines)
                     if l and not l.startswith(("<!--", "[^", "{")) and (page in MARKS or not l.startswith("#"))]
@@ -176,6 +299,10 @@ def main():
             spans = []
         else:
             spans = candidates(joined, set(range(1, len(nums) + 1))) if nums else []   # figures as printed: per page
+            if nums and len(spans) < len(nums):
+                more = sorted(set(spans) | set(stray_quotes(joined)))
+                if len(more) == len(nums):
+                    spans = more
         if nums and page not in MARKS and len(spans) != len(nums):
             unmatched += 1
             report.append(f"| {page} | {cur_chapter} | notes {', '.join(map(str, nums))} | "

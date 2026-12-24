@@ -57,7 +57,7 @@ def roman(t):
 
 
 # Cyrillic letters the readings put for their Latin look-alikes (S. Р., p. м.): the book prints no Cyrillic
-CYRILLIC = str.maketrans("АВЕКМНОРСТХаеорсхум", "ABEKMHOPCTXaeopcxym")
+CYRILLIC = str.maketrans("АВЕКМНОРСТХаеорсхумı", "ABEKMHOPCTXaeopcxymi")   # and the dotless ı the readings sometimes give
 
 
 def load():
