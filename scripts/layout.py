@@ -333,6 +333,28 @@ def box(x, l):
     return None if x and len(l.strip()) > 3 and x[2] - x[0] < 10 * len(l.strip()) else x
 
 
+def same_row(p, lines, g):
+    """The readings now and then give one printed line as two, its halves side by side: each such pair is joined into
+    the first line, which takes both boxes, and the second is left empty (so the page's line numbers stand)."""
+    for i in range(len(lines) - 1):
+        a, b = g.get((p, i)), g.get((p, i + 1))
+        if not (a and b and lines[i].strip() and lines[i + 1].strip()):
+            continue
+        overlap = min(a[3], b[3]) - max(a[1], b[1])
+        if overlap < 0.5 * min(a[3] - a[1], b[3] - b[1]):
+            continue
+        if b[0] >= a[2] - 25:
+            lines[i] = lines[i].rstrip() + " " + lines[i + 1].strip()
+        elif b[2] <= a[0] + 25:
+            lines[i] = lines[i + 1].rstrip() + " " + lines[i].strip()
+        else:
+            continue
+        g[p, i] = (min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]), a[4])
+        lines[i + 1] = ""
+        del g[p, i + 1]
+    return lines
+
+
 def classify(p, lines, g, taken):
     """{line: (kind, text, geometry, indent, ends)} for a page's lines not in `taken` (headings and hand-set lines,
     laid out elsewhere); kinds: body, small, verse, note. The gathering mark at the page's foot is left out."""
@@ -540,6 +562,7 @@ def main():
                 if len(hit) != 1:
                     sys.exit(f"NOTE_MARKS: page {p}: {read!r} begins {len(hit)} lines")
                 lines[hit[0]] = lines[hit[0]].replace(read, printed, 1)
+        lines = same_row(p, lines, g)
         taken, at = set(), {}
         for first, n, blocks in structure.get(p, []):
             taken.update(range(first, first + n))
