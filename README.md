@@ -12,7 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.epub"><b>Anamnesis Edition EPUB</b></a> ·
-  <a href="https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.pdf"><b>Anamnesis Edition PDF</b></a><br>
+  <a href="https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.pdf"><b>Anamnesis Edition PDF</b></a> ·
+  <a href="https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.mobi"><b>Kindle MOBI</b></a><br>
   Original book (PDF): <a href="https://archive.org/download/spacetimedeity0000alex/spacetimedeity0000alex.pdf">Volume I</a> ·
   <a href="https://archive.org/download/spacetimedeity0000giff/spacetimedeity0000giff.pdf">Volume II</a> ·
   <a href="https://github.com/djstout/space-time-and-deity/releases">All releases</a>
@@ -37,6 +38,7 @@ volumes from scans as one book, so you can read it comfortably on a phone or e-r
 |---|---|
 | [**EPUB**](https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.epub) | For a phone, tablet or e-reader: Apple Books, KOReader, Kobo, Moon+ Reader, ReadEra, Thorium and others. This is the edition at its best: the notes pop up, and every page number in the index is a link. |
 | [**PDF**](https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.pdf) | For a computer, or for printing: 814 pages at 6 × 9 inches, with every link working. |
+| [**MOBI**](https://github.com/djstout/space-time-and-deity/releases/latest/download/Space.Time.and.Deity.mobi) | For a Kindle: its web browser downloads this file straight to the Kindle (a Kindle's browser will not download an EPUB). It reads like the EPUB, with the same links and notes. |
 
 ### The original book
 
